@@ -7,8 +7,15 @@
     <generator>Hugo</generator>
     <language>en-US</language>
     <copyright>Copyright © 2022, sysid.</copyright>
-    <lastBuildDate>Tue, 07 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 28 Aug 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="/blog/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Decisions Nobody Made</title>
+      <link>/the-decisions-nobody-made/</link>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 +0000</pubDate>
+      <guid>/the-decisions-nobody-made/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Code Is Cheap. Being Wrong Isn’t.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;There are four sentences I increasingly hear around software development:&lt;/p&gt;&#xA;&lt;p&gt;“The tests passed.”&lt;/p&gt;&#xA;&lt;p&gt;“Copilot suggested it.”&lt;/p&gt;&#xA;&lt;p&gt;“It looked fine in review.”&lt;/p&gt;&#xA;&lt;p&gt;“The agent handled the implementation.”&lt;/p&gt;&#xA;&lt;p&gt;None of them sounds negligent. In fact, they sound perfectly reasonable. But they are symptoms of a&#xA;deeper problem.&lt;/p&gt;&#xA;&lt;p&gt;Coding agents have become extremely good at producing software. They can implement features,&#xA;perform migrations, generate tests, investigate unfamiliar APIs, fix compiler errors, and grind&#xA;through the sort of repetitive work that previously consumed entire afternoons and significant&#xA;quantities of coffee.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Agent IAC</title>
       <link>/agent-iac/</link>

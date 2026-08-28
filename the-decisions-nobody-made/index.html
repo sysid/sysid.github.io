@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="/images/favicon.png" />
+<title>The Decisions Nobody Made | sysid blog</title>
+<meta name="title" content="The Decisions Nobody Made" />
+<meta name="description" content="Coding agents have changed who writes software. They have not changed who is responsible when the software is wrong." />
+<meta name="keywords" content="ai,development,agents," />
+
+
+<meta property="og:url" content="/the-decisions-nobody-made/">
+  <meta property="og:site_name" content="sysid blog">
+  <meta property="og:title" content="The Decisions Nobody Made">
+  <meta property="og:description" content="Coding agents have changed who writes software. They have not changed who is responsible when the software is wrong.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="blog">
+    <meta property="article:published_time" content="2026-08-28T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-08-28T00:00:00+00:00">
+    <meta property="article:tag" content="Ai">
+    <meta property="article:tag" content="Development">
+    <meta property="article:tag" content="Agents">
+    <meta property="og:image" content="/images/share.png">
+
+
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/images/share.png">
+  <meta name="twitter:title" content="The Decisions Nobody Made">
+  <meta name="twitter:description" content="Coding agents have changed who writes software. They have not changed who is responsible when the software is wrong.">
+
+
+
+
+  <meta itemprop="name" content="The Decisions Nobody Made">
+  <meta itemprop="description" content="Coding agents have changed who writes software. They have not changed who is responsible when the software is wrong.">
+  <meta itemprop="datePublished" content="2026-08-28T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2026-08-28T00:00:00+00:00">
+  <meta itemprop="wordCount" content="2392">
+  <meta itemprop="image" content="/images/share.png">
+  <meta itemprop="keywords" content="Ai,Development,Agents">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  body {
+    font-family: Verdana, sans-serif;
+    margin: auto;
+    padding: 20px;
+    max-width: 720px;
+    text-align: left;
+    background-color: #fff;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: #444;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b {
+    color: #222;
+  }
+
+  a {
+    color: #3273dc;
+     
+  }
+
+  .title {
+    text-decoration: none;
+    border: 0;
+  }
+
+  .title span {
+    font-weight: 400;
+  }
+
+  nav a {
+    margin-right: 10px;
+  }
+
+  textarea {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  input {
+    font-size: 16px;
+  }
+
+  content {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    padding: 2px 5px;
+    background-color: #f2f2f2;
+  }
+
+  pre code {
+    color: #222;
+    display: block;
+    padding: 20px;
+    white-space: pre-wrap;
+    font-size: 14px;
+    overflow-x: auto;
+  }
+
+  div.highlight pre {
+    background-color: initial;
+    color: initial;
+  }
+
+  div.highlight code {
+    background-color: unset;
+    color: unset;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: #222;
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px;
+    text-align: center;
+  }
+
+  .helptext {
+    color: #777;
+    font-size: small;
+  }
+
+  .errorlist {
+    color: #eba613;
+    font-size: small;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: #8b6fcb;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background-color: #333;
+      color: #ddd;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    strong,
+    b {
+      color: #eee;
+    }
+
+    a {
+      color: #8cc2dd;
+    }
+
+    code {
+      background-color: #777;
+    }
+
+    pre code {
+      color: #ddd;
+    }
+
+    blockquote {
+      color: #ccc;
+    }
+
+    textarea,
+    input {
+      background-color: #252525;
+      color: #ddd;
+    }
+
+    .helptext {
+      color: #aaa;
+    }
+  }
+
+</style>
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VH574W51S"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-8VH574W51S');
+        }
+      </script>
+
+</head>
+
+<body>
+  <header><a href="/" class="title">
+  <h2>sysid blog</h2>
+</a>
+<nav><a href="/">Home</a>
+
+<a href="/blog">Blog</a>
+
+<a href="/agentic">Agentic</a>
+
+<a href="/tools">Tools</a>
+
+<a href="/about">About</a>
+
+</nav>
+</header>
+  <main>
+
+<h1>The Decisions Nobody Made</h1>
+<p>
+  <i>
+    <time datetime='2026-08-28' pubdate>
+      28 Aug, 2026
+    </time>
+  </i>
+</p>
+
+<content>
+  <blockquote>
+<p>Code Is Cheap. Being Wrong Isn’t.</p>
+</blockquote>
+<p>There are four sentences I increasingly hear around software development:</p>
+<p>“The tests passed.”</p>
+<p>“Copilot suggested it.”</p>
+<p>“It looked fine in review.”</p>
+<p>“The agent handled the implementation.”</p>
+<p>None of them sounds negligent. In fact, they sound perfectly reasonable. But they are symptoms of a
+deeper problem.</p>
+<p>Coding agents have become extremely good at producing software. They can implement features,
+perform migrations, generate tests, investigate unfamiliar APIs, fix compiler errors, and grind
+through the sort of repetitive work that previously consumed entire afternoons and significant
+quantities of coffee.</p>
+<p>We should definitely use them for that.</p>
+<p>The problem starts when <strong>delegation of implementation</strong> quietly becomes <strong>delegation of judgment</strong>.</p>
+<p>Those are not the same thing, of course.</p>
+<h2 id="responsibility-did-not-move">Responsibility did not move</h2>
+<p>Suppose an agent generates a concurrency strategy that works up until staging, but collapses under
+production load. Who made the decision to use that strategy?</p>
+<p>“The agent chose it” is not an answer available to a professional engineer.</p>
+<p>The agent has no customer relationship to damage, no reputation inside the company, no pager, no
+employment contract and no career that suffers from a bad decision. It will not explain the outage
+to the CEO. It will certainly not spend Sunday afternoon rebuilding the corrupted data.</p>
+<p>This is not a limitation of model intelligence. <strong>Responsibility is not an intelligence
+benchmark</strong>. This implies that better models will not fix it.</p>
+<p>Responsibility requires someone who can bear consequences, make a decision and can refuse
+to make one.</p>
+<p>An agent can recommend PostgreSQL over DynamoDB. It can produce an excellent comparison of both. It
+can create the Terraform configuration before you finish reading that comparison.</p>
+<p>But somebody still has to say: <em>for this system, with these consistency requirements, this
+operating model, these engineers and this expected lifetime, we are choosing PostgreSQL.</em></p>
+<p>That person owns what the choice excludes as much as what it enables.</p>
+<p>The important distinction is therefore between <strong>bearing responsibility</strong> and <strong>exercising
+responsibility</strong>.</p>
+<p>Engineering teams continue to bear responsibility for their systems. Customers and management have
+certainly not agreed otherwise. But it is becoming increasingly easy to stop exercising that
+responsibility: just accept the generated design, see the green tests, merge the pull request and move on.</p>
+<p>Responsibility you bear but no longer exercise is not delegation.</p>
+<p><strong>It is exposure</strong>.</p>
+<h2 id="first-say-what-kind-of-software-you-are-talking-about">First, say what kind of software you are talking about</h2>
+<p>A surprising amount of discussion about AI-assisted development is useless because people are
+talking about different kind of software.</p>
+<p>A developer vibe-coding a side project for twelve users and a professional team maintaining a ten-year-old
+business-critical enterprise platform do not operate under any comparable constraints.</p>
+<p>For a disposable prototype, telling the agent to implement the entire application may be completely
+rational. If the architecture turns out to be terrible, delete the repository. This is actually an underrated scaling strategy.</p>
+<p>The calculus changes when software controls revenue, customer data, contractual obligations or
+operational processes that must continue working for another decade.</p>
+<p>The relevant dimensions are not whether the code was “vibe-coded” or “professionally coded.” They
+are blast radius, reversibility, expected lifetime and who pays when it fails.</p>
+<p>A prototype can tolerate structural mistakes, an internal tool already deserves some care.</p>
+<p>A customer-facing product deserves considerably more diligence.</p>
+<p>And a financial, regulated or safety-critical system deserves enough caution that <em>“the agent seemed
+confident”</em> should definitely not appear in the incident report.</p>
+<table>
+  <thead>
+      <tr>
+          <th>If being wrong costs…</th>
+          <th>Your Responsibility</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>your own afternoon</td>
+          <td>almost none. Let it run</td>
+      </tr>
+      <tr>
+          <td>your team a week</td>
+          <td>a README that states the shape, and tests you would actually trust</td>
+      </tr>
+      <tr>
+          <td>a customer money or trust</td>
+          <td>the data model, the invariants and the relevant tests, decided by you and written down</td>
+      </tr>
+      <tr>
+          <td>somebody&rsquo;s safety</td>
+          <td>all of the above, plus independent verification, plus an explicit boundary the agent does not cross</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="agents-are-very-good-at-local-work">Agents are very good at local work</h2>
+<p>Coding agents have a structural advantage at implementation tasks: software provides exceptionally
+rich feedback loops and agents are trained with all public code written so far.</p>
+<p>The compiler tells them when syntax is wrong. Tests tell them when behaviour violates known
+expectations. Linters and static analysis complain. Benchmarks provide
+numbers. CI either turns green or red.</p>
+<p>This makes a huge amount of engineering work delegable.</p>
+<p>If I have already decided the API contract, data model, invariants and acceptance criteria, I am
+quite happy for an agent to write the implementation.</p>
+<p>It can create boilerplate.</p>
+<p>It can perform mechanical refactoring.</p>
+<p>It can migrate an API.</p>
+<p>It can generate test cases.</p>
+<p>It can investigate libraries and present alternatives.</p>
+<p>It can fix straightforward defects.</p>
+<p>It can even review another agent&rsquo;s work.</p>
+<p>Refusing to delegate such work is not craftsmanship, it is rather negligence and wasting resources.</p>
+<p>The interesting question is where the feedback loop stops being sufficient.</p>
+<h2 id="hard-decisions-do-not-have-fast-oracles">Hard decisions do not have fast oracles</h2>
+<p>Consider a data model.</p>
+<p>There is usually no test that tells you, that the chosen representation will make
+every future feature painful.</p>
+<p>The compiler cannot tell you that a boundary belongs in another subsystem.</p>
+<p>A unit test cannot tell you that a queue should not exist.</p>
+<p>Your integration suite cannot reliably determine whether the system should use threads,
+asynchronous I/O, processes, event-driven messaging or, occasionally, the revolutionary approach of
+doing one thing after another.</p>
+<p>These decisions shape the future option space of the product.</p>
+<p>None of these decisions results in red flags as long as your tests pass. So the agent optimizes what it can see and finds a good local
+solution, because local is where the obvious signal is.</p>
+<p>Agents tend to optimize what they can see easily. In a large system that often means finding a good
+local solution. However, professional engineering frequently requires rejecting the locally
+attractive solution because of something outside that local context: a global project invariant, an
+operational constraint, an organisational boundary, an obscure customer requirement or a decision
+made six years ago for a reason nobody thought worth adding to the README.</p>
+<p>That is where human responsibility matters.</p>
+<p>Not because humans can better keep an entire enterprise system in their heads. We cannot!</p>
+<p>The difference is that a competent and responsible engineer knows there are things he does not know
+and is accountable for discovering which of those things matter before committing the project to a
+decision.</p>
+<h2 id="tests-are-evidence-not-responsibility">Tests are evidence, not responsibility</h2>
+<p>One particularly tempting failure mode is replacing design with verification.</p>
+<p>Agents are excellent at producing tests and assertions. That is useful. But more assertions are not
+automatically better software.</p>
+<p>Sometimes an impossible state should just be checked. Often a better solution is, to make it
+impossible altogether.</p>
+<p>If a domain object can exist in seventeen combinations but only four combinations are valid, adding
+thirteen runtime checks is one solution.</p>
+<p>Designing a type or abstraction that represents only the four valid combinations may be the better
+one.</p>
+<p>This distinction matters because generated code often looks surprisingly defensive. Every function
+checks its input. Every exception is caught. Every failure has a fallback.</p>
+<p>And yet the overall system may have become harder to reason about.</p>
+<p>Karpathy described models as being “mortally terrified of exceptions.” The phrase describes a real
+problem: defensive code is becoming a substitute for choosing strong invariants.</p>
+<p>A responsible engineer asks a different question: <strong>What states should this system be capable of representing at all?</strong></p>
+<p>That is a critical architectural question, not a test-generation question.</p>
+<p>Likewise, the human responsibility around testing is increasingly not <em>writing</em> the tests.</p>
+<p>It is deciding <strong>which tests constitute relevant evidence</strong>.</p>
+<h2 id="the-bun-problem">The Bun problem</h2>
+<p>Large public agentic successes are easy to misread.</p>
+<p>A mechanical transformation is extraordinarily well suited to agents when the target architecture
+is already known and an unusually strong test suite supplies rapid external feedback. Bun&rsquo;s
+Zig-to-Rust port had both: a test suite written in a language independent of the implementation,
+and an explicit decision to make the Rust look like a transliteration of the Zig so that nothing
+had to be redesigned.</p>
+<p>Every hard design decision in that project had already been made, by humans.</p>
+<p>That is not evidence that agents can design systems. It is evidence that agents are remarkable
+effective once the difficulty design decisions have been made.</p>
+<p>However, this does not imply a twenty-year-old enterprise application can be treated the same way.</p>
+<p>Legacy systems contain enormous amounts of implicit knowledge.</p>
+<p>Some lives in tests.</p>
+<p>Some lives in documentation.</p>
+<p>Much of it lives in production configuration, customer workarounds, historical database contents,
+operations procedures, forgotten integrations and sentences beginning with, “Yes, that looks
+strange, but in 2019 &hellip;”</p>
+<p>The real effective specification is often only the behavior customers have learned to depend on.</p>
+<p>This is why <em>“rewrite it with agents”</em> is much less convincing for mature systems than it first
+appears. The challenge is not generating equivalent code. The challenge is assessing and deciding what
+“equivalent” means.</p>
+<h2 id="what-to-hand-over-and-what-to-keep">What to hand over, and what to keep</h2>
+<p>This is not an argument for keeping agents on a short leash. Quite the opposite. Let the
+agent loose where failure is cheap</p>
+<p>If humans remain occupied with boilerplate, straightforward refactoring and mechanical
+implementation, we are wasting resources and sacrificing speed.</p>
+<p>The skill is learning where to let the agent run aggressively and where to stay firmly in control.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Type of work</th>
+          <th>Is there a target the agent can hit?</th>
+          <th>Who</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Implement against an agreed contract</td>
+          <td>Yes, written down</td>
+          <td>Agent</td>
+      </tr>
+      <tr>
+          <td>Port or migrate against a full test suite</td>
+          <td>Yes, total</td>
+          <td>Agent</td>
+      </tr>
+      <tr>
+          <td>Fix a reproducible defect</td>
+          <td>Yes, the reproduction</td>
+          <td>Agent</td>
+      </tr>
+      <tr>
+          <td>Hunt vulnerabilities in existing code</td>
+          <td>Yes, verifiable search</td>
+          <td>Agent</td>
+      </tr>
+      <tr>
+          <td>Write tests for behaviour you have defined</td>
+          <td>Yes</td>
+          <td>Agent</td>
+      </tr>
+      <tr>
+          <td>Boilerplate, glue, mechanical refactoring</td>
+          <td>Yes, the conventions</td>
+          <td>Agent</td>
+      </tr>
+      <tr>
+          <td>Decide <em>which</em> tests would prove it works</td>
+          <td>No. This is choosing</td>
+          <td>You</td>
+      </tr>
+      <tr>
+          <td>Choose the data model and its invariants</td>
+          <td>No</td>
+          <td>You</td>
+      </tr>
+      <tr>
+          <td>Choose the API, and what it forecloses</td>
+          <td>No</td>
+          <td>You</td>
+      </tr>
+      <tr>
+          <td>Decide what &ldquo;fast enough&rdquo; and &ldquo;reliable enough&rdquo; mean</td>
+          <td>No. It is a risk you accept</td>
+          <td>You</td>
+      </tr>
+      <tr>
+          <td>Decide the feature should exist at all</td>
+          <td>No</td>
+          <td>You</td>
+      </tr>
+  </tbody>
+</table>
+<p>Everything in that second category is either choosing a target or noticing that the target was
+wrong.</p>
+<p>Let the agent generate the adapter. But stay on top of the domain model. Let it migrate three hundred
+repetitive API calls. But stay on top of the transaction boundary. Let it propose five scaling
+strategies. But decide whether the system needs to scale that way at all.
+Let it write fifty tests. You decide whether those tests prove anything important.</p>
+<p>The line between what an agent can do and the human must keep doing moves, and it has been moving towards
+the agent the whole time. Expect more to cross. What should not cross is choosing and noticing,
+because those need stake, and <strong>stake is not a capability</strong>.</p>
+<p>The less reversible a decision is, the more explicitly human its ownership should be. And that
+ownership must have a real person&rsquo;s name attached to it.</p>
+<h2 id="the-developer-job-is-moving-up-the-responsibility-chain">The developer job is moving up the responsibility chain</h2>
+<p>There is an uncomfortable consequence for individual contributors.</p>
+<p>For a long time, a substantial part of the developer&rsquo;s role was translating product requirements
+into implementation.</p>
+<p>The product owner explained what was needed. The developer turned it into software.</p>
+<p>Coding agents dramatically reduce the cost of that translation.</p>
+<p>Once a product owner can describe a sufficiently clear feature, an agent can increasingly perform
+much of the implementation directly.</p>
+<p>So <em>“I take tickets and turn them into code”</em> is becoming a poor professional moat.</p>
+<p>The answer cannot be to type faster than the agent. It is <strong>feature responsibility</strong>.</p>
+<p>A strong engineer increasingly needs to understand four things.</p>
+<p>First, the <strong>business process and customer value</strong>. Why should this capability exist? Which
+customer problem does it solve? What behavior would technically satisfy the ticket while
+completely missing the point?</p>
+<p>Second, the <strong>product architecture</strong>. Where should the change live? Which boundaries should remain
+intact? Which infrastructure is appropriate? Does the problem actually require concurrency,
+messaging or another distributed component?</p>
+<p>Third, <strong>operations</strong>. How will the feature behave in production? What needs to be observable? What
+is the expected service level? How does it degrade? What happens during rollback?</p>
+<p>Fourth, <strong>verification</strong>. What evidence would convince us that the requirement has actually been
+met? Which tests matter, rather than merely which tests are easy to generate?</p>
+<p>Agents can assist with all four. They can research customer workflows, compare architectures, draft SLOs, generate threat models and
+write test suites.</p>
+<p>But assistance does not transfer the decision.</p>
+<p>The human in charge must be able to explain the choice without saying, “That is what the model
+suggested.”</p>
+<p>The moment that sentence becomes your final justification, you have stopped being the engineer and
+become an expendable parrot.</p>
+<h2 id="smaller-teams-larger-ownership">Smaller teams, larger ownership</h2>
+<p>There is also an optimistic version of this future.</p>
+<p>If implementation becomes dramatically cheaper, teams may become smaller while the scope of
+individual responsibility becomes broader.</p>
+<p>A product owner, a senior engineer and a developing engineer equipped with strong agents may
+accomplish what previously required a much larger delivery team.</p>
+<p>But the smaller team cannot simply be a compressed version of the old one.</p>
+<p>Its members need broader ownership.</p>
+<p>They need to understand the feature from customer need through architecture, implementation and
+operation.</p>
+<p>That is demanding, but it is also much closer to what software engineering should have been all
+along.</p>
+<h2 id="what-remains-ours">What remains ours</h2>
+<p>Coding agents changed the cost of producing code.</p>
+<p>They did not change the cost of being wrong.</p>
+<p>They did not change who is called when production fails.</p>
+<p>They did not change who explains the decision to a customer.</p>
+<p>They did not change who decides that a feature should not be built.</p>
+<p>And they did not change who must understand enough of the system to make a consequential decision
+deliberately.</p>
+<p>It used to be easy to think our primary artifact was the diff: the code we personally produced and
+reviewed.</p>
+<p>Increasingly, the artifact we must own is the <strong>constraint set</strong> around that diff: the business
+intent, architecture, invariants, operational requirements and evidence by which correctness is
+judged.</p>
+<p>Inside those constraints, an agent can do an enormous amount of the work.</p>
+<p>This is the opposite of surrendering engineering to AI. It is using automation exactly where automation belongs.</p>
+<p>Delegate hard. Decide deliberately.</p>
+<p>And when the system makes a decision that matters, make sure there is still a human in the room who
+is prepared to say:</p>
+<p>“I chose this, and I can explain why.”</p>
+<p>Remember: Responsibility is not an intelligence benchmark!</p>
+
+</content>
+<p>
+  
+  <a href="/blog/ai/">#Ai</a>
+  
+  <a href="/blog/development/">#Development</a>
+  
+  <a href="/blog/agents/">#Agents</a>
+  
+</p>
+
+  </main>
+  <footer>
+</footer>
+
+    
+</body>
+
+</html>
