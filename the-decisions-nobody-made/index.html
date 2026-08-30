@@ -41,7 +41,7 @@
   <meta itemprop="description" content="Coding agents have changed who writes software. They have not changed who is responsible when the software is wrong.">
   <meta itemprop="datePublished" content="2026-08-28T00:00:00+00:00">
   <meta itemprop="dateModified" content="2026-08-28T00:00:00+00:00">
-  <meta itemprop="wordCount" content="2392">
+  <meta itemprop="wordCount" content="2396">
   <meta itemprop="image" content="/images/share.png">
   <meta itemprop="keywords" content="Ai,Development,Agents">
 <meta name="referrer" content="no-referrer-when-downgrade" />
@@ -309,7 +309,8 @@ responsibility: just accept the generated design, see the green tests, merge the
 <p>A surprising amount of discussion about AI-assisted development is useless because people are
 talking about different kind of software.</p>
 <p>A developer vibe-coding a side project for twelve users and a professional team maintaining a ten-year-old
-business-critical enterprise platform do not operate under any comparable constraints.</p>
+business-critical enterprise platform do not operate under any common constraints. They live in
+separate worlds.</p>
 <p>For a disposable prototype, telling the agent to implement the entire application may be completely
 rational. If the architecture turns out to be terrible, delete the repository. This is actually an underrated scaling strategy.</p>
 <p>The calculus changes when software controls revenue, customer data, contractual obligations or
@@ -320,6 +321,7 @@ are blast radius, reversibility, expected lifetime and who pays when it fails.</
 <p>A customer-facing product deserves considerably more diligence.</p>
 <p>And a financial, regulated or safety-critical system deserves enough caution that <em>“the agent seemed
 confident”</em> should definitely not appear in the incident report.</p>
+<p>My rules of thumb:</p>
 <table>
   <thead>
       <tr>
@@ -342,7 +344,7 @@ confident”</em> should definitely not appear in the incident report.</p>
       </tr>
       <tr>
           <td>somebody&rsquo;s safety</td>
-          <td>all of the above, plus independent verification, plus an explicit boundary the agent does not cross</td>
+          <td>all of the above, plus independent verification</td>
       </tr>
   </tbody>
 </table>
@@ -412,7 +414,7 @@ is already known and an unusually strong test suite supplies rapid external feed
 Zig-to-Rust port had both: a test suite written in a language independent of the implementation,
 and an explicit decision to make the Rust look like a transliteration of the Zig so that nothing
 had to be redesigned.</p>
-<p>Every hard design decision in that project had already been made, by humans.</p>
+<p>Every hard design decision in that project had already been made by humans.</p>
 <p>That is not evidence that agents can design systems. It is evidence that agents are remarkable
 effective once the difficulty design decisions have been made.</p>
 <p>However, this does not imply a twenty-year-old enterprise application can be treated the same way.</p>
@@ -422,7 +424,7 @@ effective once the difficulty design decisions have been made.</p>
 <p>Much of it lives in production configuration, customer workarounds, historical database contents,
 operations procedures, forgotten integrations and sentences beginning with, “Yes, that looks
 strange, but in 2019 &hellip;”</p>
-<p>The real effective specification is often only the behavior customers have learned to depend on.</p>
+<p>The true real specification is often only the behavior customers have learned to depend on.</p>
 <p>This is why <em>“rewrite it with agents”</em> is much less convincing for mature systems than it first
 appears. The challenge is not generating equivalent code. The challenge is assessing and deciding what
 “equivalent” means.</p>
@@ -430,8 +432,9 @@ appears. The challenge is not generating equivalent code. The challenge is asses
 <p>This is not an argument for keeping agents on a short leash. Quite the opposite. Let the
 agent loose where failure is cheap</p>
 <p>If humans remain occupied with boilerplate, straightforward refactoring and mechanical
-implementation, we are wasting resources and sacrificing speed.</p>
+implementation, we are wasting brainpower and sacrificing speed.</p>
 <p>The skill is learning where to let the agent run aggressively and where to stay firmly in control.</p>
+<p>Again, my rules of thumb:</p>
 <table>
   <thead>
       <tr>
@@ -474,27 +477,27 @@ implementation, we are wasting resources and sacrificing speed.</p>
       <tr>
           <td>Decide <em>which</em> tests would prove it works</td>
           <td>No. This is choosing</td>
-          <td>You</td>
+          <td>Me</td>
       </tr>
       <tr>
           <td>Choose the data model and its invariants</td>
           <td>No</td>
-          <td>You</td>
+          <td>Me</td>
       </tr>
       <tr>
           <td>Choose the API, and what it forecloses</td>
           <td>No</td>
-          <td>You</td>
+          <td>Me</td>
       </tr>
       <tr>
           <td>Decide what &ldquo;fast enough&rdquo; and &ldquo;reliable enough&rdquo; mean</td>
           <td>No. It is a risk you accept</td>
-          <td>You</td>
+          <td>Me</td>
       </tr>
       <tr>
           <td>Decide the feature should exist at all</td>
           <td>No</td>
-          <td>You</td>
+          <td>Me</td>
       </tr>
   </tbody>
 </table>
@@ -512,13 +515,12 @@ ownership must have a real person&rsquo;s name attached to it.</p>
 <h2 id="the-developer-job-is-moving-up-the-responsibility-chain">The developer job is moving up the responsibility chain</h2>
 <p>There is an uncomfortable consequence for individual contributors.</p>
 <p>For a long time, a substantial part of the developer&rsquo;s role was translating product requirements
-into implementation.</p>
-<p>The product owner explained what was needed. The developer turned it into software.</p>
+into implementation. The product owner explained what was needed. The developer turned it into software.</p>
 <p>Coding agents dramatically reduce the cost of that translation.</p>
-<p>Once a product owner can describe a sufficiently clear feature, an agent can increasingly perform
+<p>Once a product owner can describe a sufficiently well defined feature, an agent can perform
 much of the implementation directly.</p>
 <p>So <em>“I take tickets and turn them into code”</em> is becoming a poor professional moat.</p>
-<p>The answer cannot be to type faster than the agent. It is <strong>feature responsibility</strong>.</p>
+<p>Our response cannot be to type faster than the agent. It is <strong>feature responsibility</strong>.</p>
 <p>A strong engineer increasingly needs to understand four things.</p>
 <p>First, the <strong>business process and customer value</strong>. Why should this capability exist? Which
 customer problem does it solve? What behavior would technically satisfy the ticket while
@@ -527,34 +529,33 @@ completely missing the point?</p>
 intact? Which infrastructure is appropriate? Does the problem actually require concurrency,
 messaging or another distributed component?</p>
 <p>Third, <strong>operations</strong>. How will the feature behave in production? What needs to be observable? What
-is the expected service level? How does it degrade? What happens during rollback?</p>
-<p>Fourth, <strong>verification</strong>. What evidence would convince us that the requirement has actually been
-met? Which tests matter, rather than merely which tests are easy to generate?</p>
+is the expected service level? How does it degrade? What happens during rollback? What DR measures
+are to be practiced.</p>
+<p>Fourth, <strong>verification</strong>. What evidence should convince us that the requirement has actually been
+met? Which tests matter?</p>
 <p>Agents can assist with all four. They can research customer workflows, compare architectures, draft SLOs, generate threat models and
 write test suites.</p>
 <p>But assistance does not transfer the decision.</p>
-<p>The human in charge must be able to explain the choice without saying, “That is what the model
-suggested.”</p>
-<p>The moment that sentence becomes your final justification, you have stopped being the engineer and
+<p>The human in charge must be able to explain the choice without saying, <em>“That is what the model
+suggested.”</em></p>
+<p>The moment that sentence becomes your justification, you have stopped being an engineer and
 become an expendable parrot.</p>
 <h2 id="smaller-teams-larger-ownership">Smaller teams, larger ownership</h2>
-<p>There is also an optimistic version of this future.</p>
+<p>Luckily, there is also an optimistic version of this future.</p>
 <p>If implementation becomes dramatically cheaper, teams may become smaller while the scope of
-individual responsibility becomes broader.</p>
-<p>A product owner, a senior engineer and a developing engineer equipped with strong agents may
-accomplish what previously required a much larger delivery team.</p>
-<p>But the smaller team cannot simply be a compressed version of the old one.</p>
-<p>Its members need broader ownership.</p>
-<p>They need to understand the feature from customer need through architecture, implementation and
+individual responsibility becomes broader. A product owner, a senior engineer and a developing
+engineer equipped with strong agents may accomplish what previously required a much larger delivery
+team.</p>
+<p>But the smaller team cannot simply be a compressed version of the old one. Its members need broader ownership.
+They need to understand the feature from customer need through architecture, implementation and
 operation.</p>
-<p>That is demanding, but it is also much closer to what software engineering should have been all
-along.</p>
+<p>That is demanding, but it is also closer to what software engineering should have been all along.</p>
 <h2 id="what-remains-ours">What remains ours</h2>
 <p>Coding agents changed the cost of producing code.</p>
 <p>They did not change the cost of being wrong.</p>
 <p>They did not change who is called when production fails.</p>
-<p>They did not change who explains the decision to a customer.</p>
-<p>They did not change who decides that a feature should not be built.</p>
+<p>They did not change who explains the decision to a customer or the CEO.</p>
+<p>They did not change who decides that a feature should <strong>not</strong> be built.</p>
 <p>And they did not change who must understand enough of the system to make a consequential decision
 deliberately.</p>
 <p>It used to be easy to think our primary artifact was the diff: the code we personally produced and
@@ -568,7 +569,7 @@ judged.</p>
 <p>And when the system makes a decision that matters, make sure there is still a human in the room who
 is prepared to say:</p>
 <p>“I chose this, and I can explain why.”</p>
-<p>Remember: Responsibility is not an intelligence benchmark!</p>
+<p><strong>Responsibility is not an intelligence benchmark!</strong></p>
 
 </content>
 <p>
