@@ -5,220 +5,51 @@
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="shortcut icon" href="/images/favicon.png" />
+<link rel="shortcut icon" href="https://sysid.github.io/images/favicon.png" />
 <title>Elegant Developer Environment Management | sysid blog</title>
 <meta name="title" content="Elegant Developer Environment Management" />
 <meta name="description" content="Streamlining Developer Productivity with rsenv" />
 <meta name="keywords" content="rust,work,development," />
 
 
-<meta property="og:url" content="/elegant-developer-environment-management/">
-  <meta property="og:site_name" content="sysid blog">
-  <meta property="og:title" content="Elegant Developer Environment Management">
-  <meta property="og:description" content="Streamlining Developer Productivity with rsenv">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="blog">
-    <meta property="article:published_time" content="2026-02-02T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-02-02T00:00:00+00:00">
-    <meta property="article:tag" content="Rust">
-    <meta property="article:tag" content="Work">
-    <meta property="article:tag" content="Development">
-    <meta property="og:image" content="/images/share.png">
+<meta property="og:url" content="https://sysid.github.io/elegant-developer-environment-management/">
+	<meta property="og:site_name" content="sysid blog">
+	<meta property="og:title" content="Elegant Developer Environment Management">
+	<meta property="og:description" content="Streamlining Developer Productivity with rsenv">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2026-02-02T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-02-02T00:00:00+00:00">
+		<meta property="article:tag" content="Rust">
+		<meta property="article:tag" content="Work">
+		<meta property="article:tag" content="Development">
+		<meta property="og:image" content="https://sysid.github.io/images/share.png">
 
 
 
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="/images/share.png">
-  <meta name="twitter:title" content="Elegant Developer Environment Management">
-  <meta name="twitter:description" content="Streamlining Developer Productivity with rsenv">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://sysid.github.io/images/share.png">
+	<meta name="twitter:title" content="Elegant Developer Environment Management">
+	<meta name="twitter:description" content="Streamlining Developer Productivity with rsenv">
 
 
 
 
-  <meta itemprop="name" content="Elegant Developer Environment Management">
-  <meta itemprop="description" content="Streamlining Developer Productivity with rsenv">
-  <meta itemprop="datePublished" content="2026-02-02T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2026-02-02T00:00:00+00:00">
-  <meta itemprop="wordCount" content="1073">
-  <meta itemprop="image" content="/images/share.png">
-  <meta itemprop="keywords" content="Rust,Work,Development">
+	<meta itemprop="name" content="Elegant Developer Environment Management">
+	<meta itemprop="description" content="Streamlining Developer Productivity with rsenv">
+	<meta itemprop="datePublished" content="2026-02-02T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-02-02T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1069">
+	<meta itemprop="image" content="https://sysid.github.io/images/share.png">
+	<meta itemprop="keywords" content="Rust,Work,Development">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
-  <style>
-  body {
-    font-family: Verdana, sans-serif;
-    margin: auto;
-    padding: 20px;
-    max-width: 720px;
-    text-align: left;
-    background-color: #fff;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    line-height: 1.5;
-    color: #444;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  strong,
-  b {
-    color: #222;
-  }
-
-  a {
-    color: #3273dc;
-     
-  }
-
-  .title {
-    text-decoration: none;
-    border: 0;
-  }
-
-  .title span {
-    font-weight: 400;
-  }
-
-  nav a {
-    margin-right: 10px;
-  }
-
-  textarea {
-    width: 100%;
-    font-size: 16px;
-  }
-
-  input {
-    font-size: 16px;
-  }
-
-  content {
-    line-height: 1.6;
-  }
-
-  table {
-    width: 100%;
-  }
-
-  img {
-    max-width: 100%;
-  }
-
-  code {
-    padding: 2px 5px;
-    background-color: #f2f2f2;
-  }
-
-  pre code {
-    color: #222;
-    display: block;
-    padding: 20px;
-    white-space: pre-wrap;
-    font-size: 14px;
-    overflow-x: auto;
-  }
-
-  div.highlight pre {
-    background-color: initial;
-    color: initial;
-  }
-
-  div.highlight code {
-    background-color: unset;
-    color: unset;
-  }
-
-  blockquote {
-    border-left: 1px solid #999;
-    color: #222;
-    padding-left: 20px;
-    font-style: italic;
-  }
-
-  footer {
-    padding: 25px;
-    text-align: center;
-  }
-
-  .helptext {
-    color: #777;
-    font-size: small;
-  }
-
-  .errorlist {
-    color: #eba613;
-    font-size: small;
-  }
-
-   
-  ul.blog-posts {
-    list-style-type: none;
-    padding: unset;
-  }
-
-  ul.blog-posts li {
-    display: flex;
-  }
-
-  ul.blog-posts li span {
-    flex: 0 0 130px;
-  }
-
-  ul.blog-posts li a:visited {
-    color: #8b6fcb;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      background-color: #333;
-      color: #ddd;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    strong,
-    b {
-      color: #eee;
-    }
-
-    a {
-      color: #8cc2dd;
-    }
-
-    code {
-      background-color: #777;
-    }
-
-    pre code {
-      color: #ddd;
-    }
-
-    blockquote {
-      color: #ccc;
-    }
-
-    textarea,
-    input {
-      background-color: #252525;
-      color: #ddd;
-    }
-
-    .helptext {
-      color: #aaa;
-    }
-  }
-
-</style>
+  <link rel="preload" href="/fonts/source-serif-4-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/sysid.min.c0033feec6e7aa19ab4bf144efe1137d511930ab86d38391e2bf54bc467ad30e.css" integrity="sha256-wAM/7sbnqhmrS/FE7&#43;ETfVEZMKuG04OR4r9UvEZ60w4=">
+<link rel="stylesheet" href="/css/chroma-light.min.458f0b209e7b32727c308bd91b27f7aefb4ae4b76b3f2032c2f83b3fd43f7352.css" integrity="sha256-RY8LIJ57MnJ8MIvZGyf3rvtK5LdrPyAywvg7P9Q/c1I=" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/css/chroma-dark.min.d8ad658c02e1ff4f154ed92513da0a2763959be0a25adfd74e26f37b64eee8fd.css" integrity="sha256-2K1ljALh/08VTtklE9oKJ2OVm&#43;CiWt/XTibze2Tu6P0=" media="(prefers-color-scheme: dark)">
 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VH574W51S"></script>
       <script>
@@ -234,15 +65,13 @@
           gtag('config', 'G-8VH574W51S');
         }
       </script>
+<link rel="alternate" type="application/rss+xml" href="https://sysid.github.io/blog/index.xml" title="sysid blog" />
 
 </head>
 
 <body>
-  <header><a href="/" class="title">
-  <h2>sysid blog</h2>
-</a>
-<nav><a href="/">Home</a>
-
+  <header><a class="brand" href="/"><img src="/images/sheep.png" alt="" width="34" height="34"><span>sysid</span></a>
+<nav aria-label="Main">
 <a href="/blog">Blog</a>
 
 <a href="/agentic">Agentic</a>
@@ -256,12 +85,10 @@
   <main>
 
 <h1>Elegant Developer Environment Management</h1>
-<p>
-  <i>
-    <time datetime='2026-02-02' pubdate>
-      02 Feb, 2026
-    </time>
-  </i>
+<p class="meta">
+  <time datetime='2026-02-02'>2 February 2026</time>
+  <span>6 min read</span>
+  <span><a href="/blog/rust/">rust</a> · <a href="/blog/work/">work</a> · <a href="/blog/development/">development</a></span>
 </p>
 
 <content>
@@ -283,8 +110,8 @@ the variables are identical, but they are duplicated across three files. Changin
 port requires a search-and-replace mission.</li>
 <li><strong>Security Friction:</strong> Sensitive keys live in the project root. We rely on <code>.gitignore</code> as our
 only shield, but &ldquo;git-leak&rdquo; remains a top-tier security vulnerability.</li>
-<li><strong>The &ldquo;Dirty&rdquo; Repo:</strong> We always need specific local tweaks — a custom log level or a mocked API
-endpoint — that shouldn&rsquo;t be shared with the team. You end up with &ldquo;unstaged changes&rdquo; that you
+<li><strong>The &ldquo;Dirty&rdquo; Repo:</strong> We always need specific local tweaks (a custom log level or a mocked API
+endpoint) that shouldn&rsquo;t be shared with the team. You end up with &ldquo;unstaged changes&rdquo; that you
 have to carefully dodge during every commit.</li>
 </ol>
 <p>These problems are often addressed independently, with ad-hoc scripts or conventions. In practice,
@@ -292,7 +119,7 @@ they overlap. Environment variables reference secret files. Local overrides inte
 <a href="https://github.com/sysid/rs-env/wiki">rsenv</a> treats them as one problem with one structural solution.</p>
 <h3 id="pillar-1-hierarchical-environments-inheritance-over-duplication-dry">Pillar 1: Hierarchical Environments (Inheritance over Duplication, DRY)</h3>
 <p>The Twelve-Factor App methodology told us to configure applications through environment variables.
-Good advice — separating config from code is essential for scalability and security. What
+Good advice: separating config from code is essential for scalability and security. What
 nobody mentioned was the operational challenge: dozens of variables per project, multiplied across
 local, test, staging, and production environments, scattered across .env files that drift out of
 sync the moment someone forgets to update one copy.</p>
@@ -300,15 +127,15 @@ sync the moment someone forgets to update one copy.</p>
 than a list. It introduces the concept of parent-child relationships between environment files.</p>
 <p><strong>Point in Case:</strong>
 Instead of duplicating twenty variables, your <code>dev.env</code> simply starts with a link:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#888"># rsenv: ./base.env</span>
-</span></span><span style="display:flex;"><span><span style="color:#369">DATABASE_URL</span>=localhost:5432
-</span></span><span style="display:flex;"><span><span style="color:#888"># (Only overrides or additions follow)</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># rsenv: ./base.env</span>
+</span></span><span class="line"><span class="cl"><span class="nv">DATABASE_URL</span><span class="o">=</span>localhost:5432
+</span></span><span class="line"><span class="cl"><span class="c1"># (Only overrides or additions follow)</span>
 </span></span></code></pre></div><p><strong>The Diagram: Inheritance in Action</strong></p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>      [ global.env ]          &lt;-- Shared across the whole company
-</span></span><span style="display:flex;"><span>            |
-</span></span><span style="display:flex;"><span>      [ project.env ]         &lt;-- Shared across the team
-</span></span><span style="display:flex;"><span>       /          \
-</span></span><span style="display:flex;"><span> [ dev.env ]   [ prod.env ]   &lt;-- Stage-specific overrides
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">      [ global.env ]          &lt;-- Shared across the whole company
+</span></span><span class="line"><span class="cl">            |
+</span></span><span class="line"><span class="cl">      [ project.env ]         &lt;-- Shared across the team
+</span></span><span class="line"><span class="cl">       /          \
+</span></span><span class="line"><span class="cl"> [ dev.env ]   [ prod.env ]   &lt;-- Stage-specific overrides
 </span></span></code></pre></div><p>When <a href="https://github.com/sysid/rs-env/wiki">rsenv</a> evaluates an environment, it walks this tree and produces a merged result. The outcome
 is a single, explicit set of variables that tools can consume.</p>
 <p>The practical benefits are subtle but significant:</p>
@@ -323,7 +150,7 @@ configuration&rsquo;s lineage, ensuring they know exactly where a value is comin
 <hr>
 <h3 id="pillar-2-the-vault-and-the-guard">Pillar 2: The Vault and the &ldquo;Guard&rdquo;</h3>
 <p>Security is often sacrificed for convenience. We keep secrets in plain text because &ldquo;it’s just my
-local machine.&rdquo; <code>rsenv</code> introduces the <strong>Vault</strong> — a directory outside of your git repository where
+local machine.&rdquo; <code>rsenv</code> introduces the <strong>Vault</strong>, a directory outside of your git repository where
 sensitive files actually can live.</p>
 <p>When you use <code>rsenv guard add .env</code>, the tool moves the file to your secure vault and replaces the
 original with a <strong>symlink</strong>.</p>
@@ -339,19 +166,19 @@ your secrets portable but safe.</li>
 </ul>
 <hr>
 <h3 id="pillar-3-context-switching-via-file-swapping">Pillar 3: Context Switching via &ldquo;File Swapping&rdquo;</h3>
-<p>Developers often need to &ldquo;patch&rdquo; a project temporarily—changing a config file to point to a local
+<p>Developers often need to &ldquo;patch&rdquo; a project temporarily, changing a config file to point to a local
 mock server or adding a debug class.</p>
 <p>Without structure, these changes either linger or are avoided entirely. <a href="https://github.com/sysid/rs-env/wiki">rsenv</a> introduces file
 swapping to make such overrides explicit and reversible.</p>
 <p>Swapping is the temporary counterpart to guarding. You maintain a development version of a file in
 the vault and swap it into your project when you start work:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rsenv swap in config/application.yml    <span style="color:#888"># start of day</span>
-</span></span><span style="display:flex;"><span><span style="color:#888"># ... develop with local config ...</span>
-</span></span><span style="display:flex;"><span>rsenv swap out config/application.yml   <span style="color:#888"># before committing</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">rsenv swap in config/application.yml    <span class="c1"># start of day</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># ... develop with local config ...</span>
+</span></span><span class="line"><span class="cl">rsenv swap out config/application.yml   <span class="c1"># before committing</span>
 </span></span></code></pre></div><p>The original file is backed up in the vault during the swap. <a href="https://github.com/sysid/rs-env/wiki">rsenv</a> tracks swap state per
 hostname, so if you and a colleague share a filesystem (e.g., NFS home directories), your swaps
 don&rsquo;t collide. An <code>RSENV_SWAPPED</code> environment variable marker lets CI pipelines detect and reject
-builds with swapped-in files — a straightforward safety check.</p>
+builds with swapped-in files, a straightforward safety check.</p>
 <p>This keeps your <code>git status</code> clean and prevents &ldquo;temporary&rdquo; debug code from accidentally reaching
 production.</p>
 <p>Swapping is particularly useful for:</p>
@@ -386,18 +213,12 @@ and <code>init vault</code> by <code>init reset</code>.</p>
 <p>It is a tool for the professional who values a clean workbench to reduce cognitive load.</p>
 
 </content>
-<p>
-  
-  <a href="/blog/rust/">#Rust</a>
-  
-  <a href="/blog/work/">#Work</a>
-  
-  <a href="/blog/development/">#Development</a>
-  
-</p>
 
   </main>
-  <footer>
+  <footer><img src="/images/sheep.png" alt="" width="20" height="20">
+<span>Copyright © 2017–2026, sysid.</span>
+<span><a href="https://sysid.github.io/blog/index.xml">RSS</a></span>
+
 </footer>
 
     

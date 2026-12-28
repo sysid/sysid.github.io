@@ -2,19 +2,26 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Productivity on sysid blog</title>
-    <link>/blog/productivity/</link>
+    <link>https://sysid.github.io/blog/productivity/</link>
     <description>Recent content in Productivity on sysid blog</description>
     <generator>Hugo</generator>
     <language>en-US</language>
-    <copyright>Copyright © 2022, sysid.</copyright>
-    <lastBuildDate>Mon, 26 Dec 2022 08:25:13 +0100</lastBuildDate>
-    <atom:link href="/blog/productivity/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>Copyright © 2017–2026, sysid.</copyright>
+    <lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://sysid.github.io/blog/productivity/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Boring 100 Percent</title>
+      <link>https://sysid.github.io/a-boring-100-percent/</link>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>https://sysid.github.io/a-boring-100-percent/</guid>
+      <description>&lt;p&gt;The year should not end on a &lt;a href=&#34;https://sysid.github.io/while-rome-burns-we-orchestrate-agents/&#34;&gt;rant&lt;/a&gt;, so here is my catharsis: a&#xA;100 percent productivity gain with AI is possible outside greenfield projects and PoCs. I know&#xA;because we did it.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-metric&#34;&gt;The metric&lt;/h2&gt;&#xA;&lt;p&gt;The metric is crude, which makes it hard to game.&lt;/p&gt;&#xA;&lt;p&gt;We do not count lines of code, pull requests or tickets closed. We do not report DORA metrics.&#xA;We look at two numbers only: how many product services our team owns, and how many people are on&#xA;the team.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Reboot</title>
-      <link>/reboot/</link>
+      <link>https://sysid.github.io/reboot/</link>
       <pubDate>Mon, 26 Dec 2022 08:25:13 +0100</pubDate>
-      <guid>/reboot/</guid>
-      <description>&lt;figure class=&#34;center&#34;&gt;&lt;img src=&#34;/reboot/success.jpg&#34; width=&#34;100%&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Success is not always a straight line.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;blog-requirements&#34;&gt;Blog Requirements&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;readability, no noise&lt;/li&gt;&#xA;&lt;li&gt;professional math support, i.e. Latex rendering&lt;/li&gt;&#xA;&lt;li&gt;swift build times&lt;/li&gt;&#xA;&lt;li&gt;robust technology&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;switch-to-gatsby&#34;&gt;Switch to Gatsby&lt;/h2&gt;&#xA;&lt;p&gt;End of 2018 I switched from Hugo to Gatsby because why not. Gatsby was the new-kid-on-the-block and it is based on React and&#xA;GraphQL, which I wanted to learn anyway. At the time I could tick above boxes, especially because my blog was&#xA;tiny and I was dealing with React in other projects.&lt;/p&gt;</description>
+      <guid>https://sysid.github.io/reboot/</guid>
+      <description>&lt;figure class=&#34;center&#34;&gt;&lt;img src=&#34;https://sysid.github.io/reboot/success.jpg&#34; width=&#34;100%&#34;&gt;&#xA;&lt;/figure&gt;&#xA;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Success is not always a straight line.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;blog-requirements&#34;&gt;Blog Requirements&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;readability, no noise&lt;/li&gt;&#xA;&lt;li&gt;professional math support, i.e. Latex rendering&lt;/li&gt;&#xA;&lt;li&gt;swift build times&lt;/li&gt;&#xA;&lt;li&gt;robust technology&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;switch-to-gatsby&#34;&gt;Switch to Gatsby&lt;/h2&gt;&#xA;&lt;p&gt;End of 2018 I switched from Hugo to Gatsby because why not. Gatsby was the new-kid-on-the-block and it is based on React and&#xA;GraphQL, which I wanted to learn anyway. At the time I could tick above boxes, especially because my blog was&#xA;tiny and I was dealing with React in other projects.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

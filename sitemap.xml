@@ -2,241 +2,259 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/</loc>
+    <loc>https://sysid.github.io/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/107-million-downloads-a-week-what-i-learned-maintaining-sse-starlette/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/async/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/open-source/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/python/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/server-sent-events/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/software-architecture/</loc>
+    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/a-boring-100-percent/</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/ai/</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/development/</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/productivity/</loc>
+    <lastmod>2026-11-22T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/blog/agents/</loc>
+    <lastmod>2026-10-24T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/while-rome-burns-we-orchestrate-agents/</loc>
+    <lastmod>2026-10-24T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://sysid.github.io/the-decisions-nobody-made/</loc>
     <lastmod>2026-08-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/agents/</loc>
-    <lastmod>2026-08-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/blog/ai/</loc>
-    <lastmod>2026-08-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/blog/</loc>
-    <lastmod>2026-08-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/blog/development/</loc>
-    <lastmod>2026-08-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/the-decisions-nobody-made/</loc>
-    <lastmod>2026-08-28T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/agent-iac/</loc>
+    <loc>https://sysid.github.io/agent-iac/</loc>
     <lastmod>2026-07-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/our-mental-models-cannot-be-outsourced/</loc>
+    <loc>https://sysid.github.io/our-mental-models-cannot-be-outsourced/</loc>
     <lastmod>2026-04-25T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/ai-native-developer/</loc>
+    <loc>https://sysid.github.io/ai-native-developer/</loc>
     <lastmod>2026-04-19T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/the-cost-of-speed/</loc>
+    <loc>https://sysid.github.io/the-cost-of-speed/</loc>
     <lastmod>2026-03-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/cheap-code-expensive-confusion/</loc>
+    <loc>https://sysid.github.io/cheap-code-expensive-confusion/</loc>
     <lastmod>2026-03-21T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/kiss-my-a..../</loc>
+    <loc>https://sysid.github.io/kiss-my-a..../</loc>
     <lastmod>2026-03-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/ai-is-breaking-and-remaking-software-teams/</loc>
+    <loc>https://sysid.github.io/ai-is-breaking-and-remaking-software-teams/</loc>
     <lastmod>2026-03-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/security/</loc>
+    <loc>https://sysid.github.io/blog/security/</loc>
     <lastmod>2026-02-22T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/your-agent-has-root/</loc>
+    <loc>https://sysid.github.io/your-agent-has-root/</loc>
     <lastmod>2026-02-22T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/elegant-developer-environment-management/</loc>
+    <loc>https://sysid.github.io/elegant-developer-environment-management/</loc>
     <lastmod>2026-02-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/rust/</loc>
+    <loc>https://sysid.github.io/blog/rust/</loc>
     <lastmod>2026-02-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/work/</loc>
+    <loc>https://sysid.github.io/blog/work/</loc>
     <lastmod>2026-02-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/rusts-strategic-advantage/</loc>
+    <loc>https://sysid.github.io/rusts-strategic-advantage/</loc>
     <lastmod>2025-11-15T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/bkmr-reborn/</loc>
+    <loc>https://sysid.github.io/bkmr-reborn/</loc>
     <lastmod>2025-08-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/knowledge_management/</loc>
+    <loc>https://sysid.github.io/blog/knowledge_management/</loc>
     <lastmod>2025-08-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/how-claude-code-saved-my-weekend/</loc>
+    <loc>https://sysid.github.io/how-claude-code-saved-my-weekend/</loc>
     <lastmod>2025-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/oss/</loc>
+    <loc>https://sysid.github.io/blog/oss/</loc>
     <lastmod>2025-07-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/python/</loc>
-    <lastmod>2025-07-26T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/anki-markdown-and-the-power-of-inka2/</loc>
+    <loc>https://sysid.github.io/anki-markdown-and-the-power-of-inka2/</loc>
     <lastmod>2024-03-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/learning/</loc>
+    <loc>https://sysid.github.io/blog/learning/</loc>
     <lastmod>2024-03-10T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/elevating-bookmark-management-with-ai-driven-semantic-search/</loc>
+    <loc>https://sysid.github.io/elevating-bookmark-management-with-ai-driven-semantic-search/</loc>
     <lastmod>2024-01-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/openai/</loc>
+    <loc>https://sysid.github.io/blog/openai/</loc>
     <lastmod>2024-01-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/semantic-search/</loc>
+    <loc>https://sysid.github.io/blog/semantic-search/</loc>
     <lastmod>2024-01-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/hierarchical-environment-variable-management/</loc>
+    <loc>https://sysid.github.io/hierarchical-environment-variable-management/</loc>
     <lastmod>2023-08-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/software-development/</loc>
+    <loc>https://sysid.github.io/blog/software-development/</loc>
     <lastmod>2023-08-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/linear-optimization-in-time-critical-control-loop/</loc>
+    <loc>https://sysid.github.io/linear-optimization-in-time-critical-control-loop/</loc>
     <lastmod>2023-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/optimization/</loc>
+    <loc>https://sysid.github.io/blog/optimization/</loc>
     <lastmod>2023-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/pyomo/</loc>
+    <loc>https://sysid.github.io/blog/pyomo/</loc>
     <lastmod>2023-05-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/chatgpt-in-software-development/</loc>
+    <loc>https://sysid.github.io/chatgpt-in-software-development/</loc>
     <lastmod>2023-05-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/machine-learning/</loc>
+    <loc>https://sysid.github.io/blog/machine-learning/</loc>
     <lastmod>2023-05-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/select-points/</loc>
+    <loc>https://sysid.github.io/select-points/</loc>
     <lastmod>2023-04-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/bkmr/</loc>
+    <loc>https://sysid.github.io/bkmr/</loc>
     <lastmod>2023-01-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/productivity/</loc>
+    <loc>https://sysid.github.io/reboot/</loc>
     <lastmod>2022-12-26T08:25:13+01:00</lastmod>
   </url><url>
-    <loc>/reboot/</loc>
-    <lastmod>2022-12-26T08:25:13+01:00</lastmod>
-  </url><url>
-    <loc>/software-architecture-2022/</loc>
+    <loc>https://sysid.github.io/software-architecture-2022/</loc>
     <lastmod>2021-12-31T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/maximal-overlap-of-rectangles/</loc>
+    <loc>https://sysid.github.io/maximal-overlap-of-rectangles/</loc>
     <lastmod>2021-02-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/scheduling/</loc>
+    <loc>https://sysid.github.io/scheduling/</loc>
     <lastmod>2021-01-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/scheduling/</loc>
+    <loc>https://sysid.github.io/blog/scheduling/</loc>
     <lastmod>2021-01-06T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/inventory-management/</loc>
+    <loc>https://sysid.github.io/inventory-management/</loc>
     <lastmod>2021-01-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/job-shop-scheduling-problem/</loc>
+    <loc>https://sysid.github.io/job-shop-scheduling-problem/</loc>
     <lastmod>2020-08-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/resource-constrained-project-success-plan/</loc>
+    <loc>https://sysid.github.io/resource-constrained-project-success-plan/</loc>
     <lastmod>2020-07-18T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/installing-cbc-on-macos/</loc>
+    <loc>https://sysid.github.io/installing-cbc-on-macos/</loc>
     <lastmod>2020-06-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/dispersion/</loc>
+    <loc>https://sysid.github.io/dispersion/</loc>
     <lastmod>2020-06-21T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/the-book-of-mormon-ii/</loc>
+    <loc>https://sysid.github.io/the-book-of-mormon-ii/</loc>
     <lastmod>2020-06-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/the-book-of-mormon/</loc>
+    <loc>https://sysid.github.io/the-book-of-mormon/</loc>
     <lastmod>2020-06-07T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/society/</loc>
+    <loc>https://sysid.github.io/blog/society/</loc>
     <lastmod>2020-06-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/string-puppets/</loc>
+    <loc>https://sysid.github.io/string-puppets/</loc>
     <lastmod>2020-06-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/numberlink-puzzle/</loc>
+    <loc>https://sysid.github.io/numberlink-puzzle/</loc>
     <lastmod>2020-05-30T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/async/</loc>
+    <loc>https://sysid.github.io/server-sent-events/</loc>
     <lastmod>2020-05-27T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/server-sent-events/</loc>
-    <lastmod>2020-05-27T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/task-scheduling-with-limited-resources/</loc>
+    <loc>https://sysid.github.io/task-scheduling-with-limited-resources/</loc>
     <lastmod>2020-05-24T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/task-scheduling/</loc>
+    <loc>https://sysid.github.io/task-scheduling/</loc>
     <lastmod>2020-05-23T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/polyominos-tetris/</loc>
+    <loc>https://sysid.github.io/polyominos-tetris/</loc>
     <lastmod>2020-05-17T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/puzzle/</loc>
+    <loc>https://sysid.github.io/blog/puzzle/</loc>
     <lastmod>2020-05-17T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/patient-scheduling/</loc>
+    <loc>https://sysid.github.io/patient-scheduling/</loc>
     <lastmod>2020-05-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/square-tiling/</loc>
+    <loc>https://sysid.github.io/square-tiling/</loc>
     <lastmod>2020-05-02T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/mondriaan-puzzle/</loc>
+    <loc>https://sysid.github.io/mondriaan-puzzle/</loc>
     <lastmod>2020-05-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/sudoku/</loc>
+    <loc>https://sysid.github.io/sudoku/</loc>
     <lastmod>2020-04-26T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/longest-path-journey/</loc>
+    <loc>https://sysid.github.io/longest-path-journey/</loc>
     <lastmod>2020-04-25T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/finding-the-way-with-tsp/</loc>
+    <loc>https://sysid.github.io/finding-the-way-with-tsp/</loc>
     <lastmod>2020-04-17T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/linear-programming-for-dummies-4/</loc>
+    <loc>https://sysid.github.io/linear-programming-for-dummies-4/</loc>
     <lastmod>2020-04-14T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/linear-programming-for-dummies-3/</loc>
+    <loc>https://sysid.github.io/linear-programming-for-dummies-3/</loc>
     <lastmod>2020-04-13T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/linear-programming-for-dummies-2/</loc>
+    <loc>https://sysid.github.io/linear-programming-for-dummies-2/</loc>
     <lastmod>2020-04-12T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/optimized-car-rental/</loc>
+    <loc>https://sysid.github.io/optimized-car-rental/</loc>
     <lastmod>2020-04-11T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/linear-programming-for-dummies-1/</loc>
+    <loc>https://sysid.github.io/linear-programming-for-dummies-1/</loc>
     <lastmod>2020-04-09T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/bmw-i4-and-linear-dynamic-truchet-tilings/</loc>
+    <loc>https://sysid.github.io/bmw-i4-and-linear-dynamic-truchet-tilings/</loc>
     <lastmod>2020-03-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/blog/math/</loc>
+    <loc>https://sysid.github.io/blog/math/</loc>
     <lastmod>2020-03-28T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>/munggoggo-a-modern-message-based-async-agent-framework/</loc>
+    <loc>https://sysid.github.io/munggoggo-a-modern-message-based-async-agent-framework/</loc>
     <lastmod>2019-11-02T22:12:03+00:00</lastmod>
   </url><url>
-    <loc>/energy-forecast-for-a-full-scale-vehicle-plant/</loc>
+    <loc>https://sysid.github.io/energy-forecast-for-a-full-scale-vehicle-plant/</loc>
     <lastmod>2017-05-28T22:12:03+00:00</lastmod>
   </url><url>
-    <loc>/fishy-affine-transformation/</loc>
+    <loc>https://sysid.github.io/fishy-affine-transformation/</loc>
     <lastmod>2017-03-13T22:12:03+00:00</lastmod>
   </url><url>
-    <loc>/machine-learning-journey/</loc>
+    <loc>https://sysid.github.io/machine-learning-journey/</loc>
     <lastmod>2017-01-23T22:12:03+00:00</lastmod>
   </url><url>
-    <loc>/about/</loc>
+    <loc>https://sysid.github.io/about/</loc>
   </url><url>
-    <loc>/agentic/</loc>
+    <loc>https://sysid.github.io/agentic/</loc>
   </url><url>
-    <loc>/tools/</loc>
+    <loc>https://sysid.github.io/tools/</loc>
   </url>
 </urlset>

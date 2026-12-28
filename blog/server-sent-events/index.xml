@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Server Sent Events on sysid blog</title>
+    <link>https://sysid.github.io/blog/server-sent-events/</link>
+    <description>Recent content in Server Sent Events on sysid blog</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    <copyright>Copyright © 2017–2026, sysid.</copyright>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://sysid.github.io/blog/server-sent-events/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>107 Million Downloads a Week: What I Learned Maintaining sse-starlette</title>
+      <link>https://sysid.github.io/107-million-downloads-a-week-what-i-learned-maintaining-sse-starlette/</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://sysid.github.io/107-million-downloads-a-week-what-i-learned-maintaining-sse-starlette/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&amp;ldquo;Server Side code is not complicated to implement.&amp;rdquo; (me, May 2020)&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;In the week leading up to December 27, 2026, a Python library I wrote for a throw-away dashboard was downloaded 107 million times [1].&lt;/p&gt;&#xA;&lt;p&gt;In early 2020, a few fellow engineers and I wanted to watch solar power generation and EV charging in our lab in real time. The data flowed in one direction, from the power meters to the browser. WebSockets seemed like overkill.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

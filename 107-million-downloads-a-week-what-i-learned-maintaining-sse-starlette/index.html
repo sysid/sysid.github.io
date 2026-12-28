@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://sysid.github.io/images/favicon.png" />
+<title>107 Million Downloads a Week: What I Learned Maintaining sse-starlette | sysid blog</title>
+<meta name="title" content="107 Million Downloads a Week: What I Learned Maintaining sse-starlette" />
+<meta name="description" content="What almost seven years of maintaining sse-starlette taught me about async Python." />
+<meta name="keywords" content="python,software architecture,open source,server sent events,async," />
+
+
+<meta property="og:url" content="https://sysid.github.io/107-million-downloads-a-week-what-i-learned-maintaining-sse-starlette/">
+	<meta property="og:site_name" content="sysid blog">
+	<meta property="og:title" content="107 Million Downloads a Week: What I Learned Maintaining sse-starlette">
+	<meta property="og:description" content="What almost seven years of maintaining sse-starlette taught me about async Python.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2026-12-28T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-28T00:00:00+00:00">
+		<meta property="article:tag" content="Python">
+		<meta property="article:tag" content="Software Architecture">
+		<meta property="article:tag" content="Open Source">
+		<meta property="article:tag" content="Server Sent Events">
+		<meta property="article:tag" content="Async">
+		<meta property="og:image" content="https://sysid.github.io/images/share.png">
+
+
+
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://sysid.github.io/images/share.png">
+	<meta name="twitter:title" content="107 Million Downloads a Week: What I Learned Maintaining sse-starlette">
+	<meta name="twitter:description" content="What almost seven years of maintaining sse-starlette taught me about async Python.">
+
+
+
+
+	<meta itemprop="name" content="107 Million Downloads a Week: What I Learned Maintaining sse-starlette">
+	<meta itemprop="description" content="What almost seven years of maintaining sse-starlette taught me about async Python.">
+	<meta itemprop="datePublished" content="2026-12-28T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-28T00:00:00+00:00">
+	<meta itemprop="wordCount" content="2288">
+	<meta itemprop="image" content="https://sysid.github.io/images/share.png">
+	<meta itemprop="keywords" content="Python,Software Architecture,Open Source,Server Sent Events,Async">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <link rel="preload" href="/fonts/source-serif-4-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/sysid.min.c0033feec6e7aa19ab4bf144efe1137d511930ab86d38391e2bf54bc467ad30e.css" integrity="sha256-wAM/7sbnqhmrS/FE7&#43;ETfVEZMKuG04OR4r9UvEZ60w4=">
+<link rel="stylesheet" href="/css/chroma-light.min.458f0b209e7b32727c308bd91b27f7aefb4ae4b76b3f2032c2f83b3fd43f7352.css" integrity="sha256-RY8LIJ57MnJ8MIvZGyf3rvtK5LdrPyAywvg7P9Q/c1I=" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/css/chroma-dark.min.d8ad658c02e1ff4f154ed92513da0a2763959be0a25adfd74e26f37b64eee8fd.css" integrity="sha256-2K1ljALh/08VTtklE9oKJ2OVm&#43;CiWt/XTibze2Tu6P0=" media="(prefers-color-scheme: dark)">
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VH574W51S"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-8VH574W51S');
+        }
+      </script>
+<link rel="alternate" type="application/rss+xml" href="https://sysid.github.io/blog/index.xml" title="sysid blog" />
+
+</head>
+
+<body>
+  <header><a class="brand" href="/"><img src="/images/sheep.png" alt="" width="34" height="34"><span>sysid</span></a>
+<nav aria-label="Main">
+<a href="/blog">Blog</a>
+
+<a href="/agentic">Agentic</a>
+
+<a href="/tools">Tools</a>
+
+<a href="/about">About</a>
+
+</nav>
+</header>
+  <main>
+
+<h1>107 Million Downloads a Week: What I Learned Maintaining sse-starlette</h1>
+<p class="meta">
+  <time datetime='2026-12-28'>28 December 2026</time>
+  <span>11 min read</span>
+  <span><a href="/blog/python/">python</a> · <a href="/blog/software-architecture/">software architecture</a> · <a href="/blog/open-source/">open source</a> · <a href="/blog/server-sent-events/">server sent events</a> · <a href="/blog/async/">async</a></span>
+</p>
+
+<content>
+  <blockquote>
+<p>&ldquo;Server Side code is not complicated to implement.&rdquo; (me, May 2020)</p>
+</blockquote>
+<p>In the week leading up to December 27, 2026, a Python library I wrote for a throw-away dashboard was downloaded 107 million times [1].</p>
+<p>In early 2020, a few fellow engineers and I wanted to watch solar power generation and EV charging in our lab in real time. The data flowed in one direction, from the power meters to the browser. WebSockets seemed like overkill.</p>
+<p>Server-Sent Events (SSE) were a good fit. Plain HTTP, plain text, and a connection that stays open.</p>
+<p>Starlette had no ready-made response type for SSE, so I wrote one. The first version of sse-starlette was 215 lines long. I committed and released it on the same day.</p>
+<p>In May, I wrote a blog post about it [2]. I even warned readers about a potential problem. Proxies sometimes close idle connections.</p>
+<p>I had warned the world about streams that end too early. Most of the difficult bugs in the years that followed involved streams that refused to end at all.</p>
+<h2 id="the-lab">The lab</h2>
+<p>The first issue arrived after eight weeks [3]. A client disconnects, the generator keeps running, and
+the server hangs on shutdown. My answer: <em>the application is responsible for stopping its tasks.</em>
+That was formally right, but it meant that every generator had to keep asking whether its client was still
+there. In October the library learned to listen for the disconnect itself. Until then it had kept
+sending pings to clients that were gone.</p>
+<p>Then came shutdown [4]. Uvicorn waits for open connections before it completes its shutdown. The
+framework&rsquo;s shutdown hook runs after the connections are closed. An endless stream closes when somebody
+tells it to, and the place to tell it was the hook. Everybody waits politely for everybody else.</p>
+<p>My way out was to monkey-patch Uvicorn&rsquo;s signal handler and set a global flag, <code>should_exit</code>. It
+worked, but it started a long journey.</p>
+<h2 id="other-peoples-servers">Other people&rsquo;s servers</h2>
+<p>The keep-alive ping was the first thing to annoy strangers. My blog post recommended a comment line, which clients
+ignore. My code wrapped that comment in a data event, so it showed up between the real messages. A
+contributor turned it into an event of its own [5]. When a user asked how to get rid of it, I replied
+that it &ldquo;works as designed&rdquo; [6]. Since 2023 the ping is a comment, as my own blog post had said.</p>
+<p>In December 2021 I moved the library to AnyIO task groups. Every connection now had four
+concurrent tasks: one sent the data, one sent the occasional ping, one waited for the client to
+disconnect, and one waited for the server to shut down. Whichever finished first cancelled the other
+three. Think of the task group as a race.</p>
+<p>That solved several problems at once. However, it also meant that any of those tasks could be
+interrupted at any <code>await</code>, including while it was trying to clean up.</p>
+<p>And another detail was ugly: Every connection polled the shutdown flag once a second. In 2023 a
+contributor replaced the polling with a global event [7], a textbook improvement with two textbook
+bugs:</p>
+<ul>
+<li>Every new connection overwrote the event, so older streams never woke up [8].</li>
+<li>After the fix the event survived, and so did its bond to the first event loop. The next loop got
+<code>RuntimeError: ... is bound to a different event loop</code> [9].</li>
+</ul>
+<p>The second bug appeared in test suites, which start a new loop per test. I offered a pytest fixture
+as a workaround and declared: <em>&ldquo;the issue is purely test related.&rdquo;</em> But the tests were right. It
+took me more than two years to admit it in code.</p>
+<h2 id="high-traffic">High traffic</h2>
+<p>When a stream ends, it sends a closing frame. If the ping wakes up at that very moment, it sends into a
+response that is already closing. The contributor who fixed this described it as <em>&ldquo;relatively unlikely
+to happen but we were observing it regularly on our API&rdquo;</em> [10].</p>
+<p>The fix put a lock around every send. That was correct, but four months later another user with a
+high-load service reported the lock as a potential bottleneck [11]. They were paying for a conflict
+between two rare events on every single message. Since version 1.7.0 the data path runs without the
+lock, and only the ping and the closing frame take it.</p>
+<p>The next report was about a client that was neither here nor gone [12]. You can build one yourself:
+start <code>curl</code> on a stream and press <code>Ctrl+Z</code>. The socket stays open, but nobody reads. The TCP buffers
+fill up, <code>send()</code> blocks, and no disconnect ever arrives, because as far as the network is concerned
+everything is fine. Only a timeout helps, and somebody has to decide how long is too long. So 2.0.0
+got a <code>send_timeout</code>.</p>
+<p>It covered the data only. In 2026 the same gap turned up in the ping [13], and then in the
+response headers, where the fix for another bug had just opened it [14]. One rule, three places, almost
+three years. Yes, I should have used <code>grep</code>.</p>
+<h2 id="mcp">MCP</h2>
+<p>Then ChatGPT made watching text appear word by word a normal thing to do, and SSE, the old and
+unfashionable part of the HTML standard, turned out to be a good way to deliver it. In November 2024
+Anthropic published the Model Context Protocol (MCP). Its Python SDK depends on sse-starlette, and
+agent frameworks such as <code>openai-agents</code> and <code>claude-agent-sdk</code> depend on the SDK.</p>
+<p>Every installation of the SDK pulls in sse-starlette. Now sse-starlette has 107 million downloads.
+The weekly number doubled in about eight months. I had written a small library to watch solar panels.
+Somehow it ended up in AI agents.</p>
+<p>The project has 864 stars on GitHub. Most people who run it have never heard of it, which is how
+infrastructure should be. But a bug that hits one stream in a million is no longer rare.</p>
+<h2 id="servers-that-run-for-days">Servers that run for days</h2>
+<p>In July 2025 I finally cured the event loop error. Every request got a shutdown event of its own, so
+nothing was shared between event loops any more. The isolation was so perfect that the signal handler
+could not reach the events either [16]. When a server shut down, its open streams were never told.</p>
+<p>This went on for five months, and the tests were green. They set the shutdown flag before the stream
+started waiting. None of them woke up a stream that was already waiting.</p>
+<p>I spent Christmas 2025 fixing shutdown:</p>
+<ul>
+<li>December 26: I go back to polling. A small background task, the watcher, checks the flag twice a
+second and wakes all streams. One watcher is meant to serve them all.</li>
+<li>December 30: a user reports servers that become unresponsive after two to three days [17]. I had stored
+the watcher per request, like the events before. Every connection started its own, and none of them
+ever stopped.</li>
+<li>December 31: fixed. There is now one watcher per thread.</li>
+</ul>
+<p>I had written a decision matrix. The thread solution scored 9.2, an alternative event loop version
+8.4, although my own notes called the event loop the most &ldquo;correct&rdquo; option. In December 2026, a
+year later almost to the day, I moved the watcher to the event loop [18]. I should have listend to
+my own notes.</p>
+<p>The 2026 Christmas repair had left another bug behind, and this one took nine months to surface.
+When a server shut down, the library noted it in a flag for the whole process and never cleared it.
+If the same process then started another server, the library still believed that it was shutting
+down and cut off every new stream before its first event [19]. The bug was first noticed
+downstream, in the MCP SDK. My own tests could not find it, because they reset the flag before each
+test.</p>
+<p>Polling was removed in 2023 for being inelegant and is now here to stay. Any loop in any thread can
+read a flag. An event only belongs to one loop.</p>
+<h2 id="streams-that-want-to-finish">Streams that want to finish</h2>
+<p>Not everybody wants a stream to stop on shutdown. In 2023 a user asked for time to finish, and I
+closed the pull request because I did not see the use case [20]. In July 2025 another one wanted
+running LLM answers to survive a rolling update. I declined again: <em>too risky for endless streams, and
+nobody else had asked</em> [21]. The third request, in January 2026, was merged in three days [22]. A month
+later came a wish for the middle way, a farewell event first and then the end [23]. How long to wait
+is now the application&rsquo;s decision.</p>
+<p>Getting generator cleanup right took four attempts:</p>
+<ol>
+<li>A client disconnects while <code>send()</code> blocks. The generator is parked at its <code>yield</code>, and its
+<code>finally</code> runs whenever garbage collection gets around to it. So the library closes the generator
+explicitly and shields that from cancellation.</li>
+<li>A shield cannot be cancelled from outside, so a stuck <code>finally</code> now blocked the shutdown. The
+shield got a deadline.</li>
+<li>Closing inside the race collided with producers still saying goodbye. The library now closes once,
+after the race.</li>
+<li>Synchronous generators needed the same care, in a worker thread.</li>
+</ol>
+<p>The best puzzle was the disconnect callback. Generator cleanup releases what the stream itself
+holds. The callback is separate: it is application code that the library calls when the client has
+gone.</p>
+<p>Where should this callback run? I tried to reason the possibilities:</p>
+<ul>
+<li>Inside the race. Another task could cancel the callback before it finished.</li>
+<li>Inside the race, protected from cancellation. The callback might wait for a producer to stop. The
+producer needed the generator to close. The generator would only close once the race had
+finished. And the race was waiting for the callback.</li>
+<li>After the race. The race might be waiting for a worker thread that only the callback could wake
+up.</li>
+</ul>
+<p>I needed a drawing.</p>
+<figure class="center"><img src="/107-million-downloads-a-week-what-i-learned-maintaining-sse-starlette/wait-for-graphs.svg"
+			alt="Three graphs of who waits for whom. Shielded inside the race and after the race, the arrows form a circle. Beside the race they do not." width="100%"><figcaption>
+			<p>An arrow means &ldquo;waits for&rdquo;. A circle is a deadlock, whether or not anybody has reported it yet.</p>
+		</figcaption>
+</figure>
+
+<p>The answer in 4.0.0 is a second task group around the race [24]. The callback runs beside the cleanup,
+and neither waits for the other.</p>
+<h2 id="small-bugs">Small bugs</h2>
+<p>Not every bug needed a drawing. These were small, and each one broke something for somebody.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+      <tr>
+          <th>What you did</th>
+          <th>What you got</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Set <code>ping=0</code>, documented as &ldquo;off&rdquo; [25]</td>
+          <td>About 30,000 pings per second</td>
+      </tr>
+      <tr>
+          <td>Sent a <code>HEAD</code> request to an endless stream [26]</td>
+          <td>A response that never completes and a blocked connection</td>
+      </tr>
+      <tr>
+          <td>Used slow middleware [27]</td>
+          <td>A ping that overtakes the response headers</td>
+      </tr>
+      <tr>
+          <td>Shut down while a stream was idle [28]</td>
+          <td>No closing frame, and clients that report a broken response</td>
+      </tr>
+      <tr>
+          <td>Put a line break in an event ID [29]</td>
+          <td><code>1\n2</code> sent as <code>12</code>, and a client that may resume in the wrong place</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+<h2 id="what-seven-years-taught-me-about-async-python">What seven years taught me about async Python</h2>
+<p>If I were writing those first 215 lines again, I would do a few things differently:</p>
+<ol>
+<li><strong>Design the end first.</strong> List every way a stream can end, then write the loop.</li>
+<li><strong>Decide who owns the state.</strong> A process, a thread, an event loop, a task and a request have
+different lifetimes and scopes. Some of my most expensive bugs came from confusing two of them.</li>
+<li><strong>Assume cancellation will arrive at the worst possible moment.</strong> Protect cleanup that must
+finish, give it a deadline and check what it might be waiting for.</li>
+<li><strong>Put a timeout on every send.</strong> Every one.</li>
+<li><strong>Test the transitions.</strong> Start the stream, let it wait, then trigger shutdown. Setting the
+shutdown flag before starting the stream gave me five months of green tests and broken shutdown.</li>
+<li><strong>Do not let fixtures clean up for you.</strong> Mine reset the shutdown flag before every test. The library
+never did, and the tests could not tell me.</li>
+</ol>
+<p>The library has grown from 215 to 1,032 lines, about five times. The tests have grown 44 times.
+Many of the best fixes came from the more than 40 outside contributors, who ran the code harder
+than I ever could.</p>
+<p>Thank you!</p>
+<p>In May 2020 I wrote that server-side code is not complicated to implement. For starting a stream
+that is still true: it took 215 lines and a day. Learning how to end one has taken almost seven
+years so far.</p>
+<h2 id="references">References</h2>
+<p>[1] PyPI Stats, sse-starlette, retrieved Dec. 27, 2026. <a href="https://pypistats.org/packages/sse-starlette">https://pypistats.org/packages/sse-starlette</a></p>
+<p>[2] sysid, &ldquo;Server Sent Events,&rdquo; May 2020. <a href="https://sysid.github.io/server-sent-events/">https://sysid.github.io/server-sent-events/</a></p>
+<p>[3] sse-starlette #1, client disconnect and hanging shutdown. <a href="https://github.com/sysid/sse-starlette/issues/1">https://github.com/sysid/sse-starlette/issues/1</a></p>
+<p>[4] sse-starlette #8, shutdown event never called. <a href="https://github.com/sysid/sse-starlette/issues/8">https://github.com/sysid/sse-starlette/issues/8</a></p>
+<p>[5] sse-starlette #3, pings as custom events. <a href="https://github.com/sysid/sse-starlette/pull/3">https://github.com/sysid/sse-starlette/pull/3</a></p>
+<p>[6] sse-starlette #16, how to stop the pings. Changed to comments in #53. <a href="https://github.com/sysid/sse-starlette/issues/16">https://github.com/sysid/sse-starlette/issues/16</a></p>
+<p>[7] sse-starlette #45, event instead of polling. <a href="https://github.com/sysid/sse-starlette/pull/45">https://github.com/sysid/sse-starlette/pull/45</a></p>
+<p>[8] sse-starlette #57, only one exit event. <a href="https://github.com/sysid/sse-starlette/pull/57">https://github.com/sysid/sse-starlette/pull/57</a></p>
+<p>[9] sse-starlette #59, event bound to a different loop. <a href="https://github.com/sysid/sse-starlette/issues/59">https://github.com/sysid/sse-starlette/issues/59</a></p>
+<p>[10] sse-starlette #55, race between ping and stream. <a href="https://github.com/sysid/sse-starlette/pull/55">https://github.com/sysid/sse-starlette/pull/55</a></p>
+<p>[11] sse-starlette #77, cost of the lock. <a href="https://github.com/sysid/sse-starlette/issues/77">https://github.com/sysid/sse-starlette/issues/77</a></p>
+<p>[12] sse-starlette #89, frozen clients. <a href="https://github.com/sysid/sse-starlette/issues/89">https://github.com/sysid/sse-starlette/issues/89</a></p>
+<p>[13] sse-starlette #208, ping without timeout. <a href="https://github.com/sysid/sse-starlette/pull/208">https://github.com/sysid/sse-starlette/pull/208</a></p>
+<p>[14] sse-starlette #254, headers without timeout. <a href="https://github.com/sysid/sse-starlette/pull/254">https://github.com/sysid/sse-starlette/pull/254</a></p>
+<p>[15] PyPI Stats, mcp, retrieved Dec. 27, 2026. <a href="https://pypistats.org/packages/mcp">https://pypistats.org/packages/mcp</a></p>
+<p>[16] sse-starlette #149, signal handler cannot reach the event. <a href="https://github.com/sysid/sse-starlette/issues/149">https://github.com/sysid/sse-starlette/issues/149</a></p>
+<p>[17] sse-starlette #152, watcher leak. <a href="https://github.com/sysid/sse-starlette/issues/152">https://github.com/sysid/sse-starlette/issues/152</a></p>
+<p>[18] sse-starlette #261, one poll task per loop. <a href="https://github.com/sysid/sse-starlette/pull/261">https://github.com/sysid/sse-starlette/pull/261</a></p>
+<p>[19] sse-starlette #211, <code>should_exit</code> never reset. <a href="https://github.com/sysid/sse-starlette/issues/211">https://github.com/sysid/sse-starlette/issues/211</a></p>
+<p>[20] sse-starlette #74, respecting Uvicorn&rsquo;s graceful timeout. <a href="https://github.com/sysid/sse-starlette/pull/74">https://github.com/sysid/sse-starlette/pull/74</a></p>
+<p>[21] sse-starlette #138, finishing streams on shutdown. <a href="https://github.com/sysid/sse-starlette/pull/138">https://github.com/sysid/sse-starlette/pull/138</a></p>
+<p>[22] sse-starlette #157, disabling the automatic drain. <a href="https://github.com/sysid/sse-starlette/pull/157">https://github.com/sysid/sse-starlette/pull/157</a></p>
+<p>[23] sse-starlette #167, shutdown event for generators. <a href="https://github.com/sysid/sse-starlette/issues/167">https://github.com/sysid/sse-starlette/issues/167</a></p>
+<p>[24] sse-starlette, ARCHITECTURE.md, &ldquo;Why a Second Task Group.&rdquo; <a href="https://github.com/sysid/sse-starlette/blob/main/ARCHITECTURE.md#why-a-second-task-group">https://github.com/sysid/sse-starlette/blob/main/ARCHITECTURE.md#why-a-second-task-group</a></p>
+<p>[25] sse-starlette #206, <code>ping=0</code>. <a href="https://github.com/sysid/sse-starlette/issues/206">https://github.com/sysid/sse-starlette/issues/206</a></p>
+<p>[26] sse-starlette #218, <code>HEAD</code> requests. <a href="https://github.com/sysid/sse-starlette/issues/218">https://github.com/sysid/sse-starlette/issues/218</a></p>
+<p>[27] sse-starlette #247, early ping. <a href="https://github.com/sysid/sse-starlette/pull/247">https://github.com/sysid/sse-starlette/pull/247</a></p>
+<p>[28] sse-starlette #235, missing closing frame. <a href="https://github.com/sysid/sse-starlette/pull/235">https://github.com/sysid/sse-starlette/pull/235</a></p>
+<p>[29] sse-starlette #262, line breaks in <code>id</code> and <code>event</code>. <a href="https://github.com/sysid/sse-starlette/pull/262">https://github.com/sysid/sse-starlette/pull/262</a></p>
+
+</content>
+
+  </main>
+  <footer><img src="/images/sheep.png" alt="" width="20" height="20">
+<span>Copyright © 2017–2026, sysid.</span>
+<span><a href="https://sysid.github.io/blog/index.xml">RSS</a></span>
+
+</footer>
+
+    
+</body>
+
+</html>

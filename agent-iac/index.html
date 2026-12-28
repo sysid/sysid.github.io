@@ -5,220 +5,51 @@
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="shortcut icon" href="/images/favicon.png" />
+<link rel="shortcut icon" href="https://sysid.github.io/images/favicon.png" />
 <title>Agent IAC | sysid blog</title>
 <meta name="title" content="Agent IAC" />
 <meta name="description" content="Treat Agents Like Infrastructure" />
 <meta name="keywords" content="ai,development,agents," />
 
 
-<meta property="og:url" content="/agent-iac/">
-  <meta property="og:site_name" content="sysid blog">
-  <meta property="og:title" content="Agent IAC">
-  <meta property="og:description" content="Treat Agents Like Infrastructure">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="blog">
-    <meta property="article:published_time" content="2026-07-07T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-07-07T00:00:00+00:00">
-    <meta property="article:tag" content="Ai">
-    <meta property="article:tag" content="Development">
-    <meta property="article:tag" content="Agents">
-    <meta property="og:image" content="/images/share.png">
+<meta property="og:url" content="https://sysid.github.io/agent-iac/">
+	<meta property="og:site_name" content="sysid blog">
+	<meta property="og:title" content="Agent IAC">
+	<meta property="og:description" content="Treat Agents Like Infrastructure">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2026-07-07T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-07-07T00:00:00+00:00">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Development">
+		<meta property="article:tag" content="Agents">
+		<meta property="og:image" content="https://sysid.github.io/images/share.png">
 
 
 
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="/images/share.png">
-  <meta name="twitter:title" content="Agent IAC">
-  <meta name="twitter:description" content="Treat Agents Like Infrastructure">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://sysid.github.io/images/share.png">
+	<meta name="twitter:title" content="Agent IAC">
+	<meta name="twitter:description" content="Treat Agents Like Infrastructure">
 
 
 
 
-  <meta itemprop="name" content="Agent IAC">
-  <meta itemprop="description" content="Treat Agents Like Infrastructure">
-  <meta itemprop="datePublished" content="2026-07-07T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2026-07-07T00:00:00+00:00">
-  <meta itemprop="wordCount" content="1656">
-  <meta itemprop="image" content="/images/share.png">
-  <meta itemprop="keywords" content="Ai,Development,Agents">
+	<meta itemprop="name" content="Agent IAC">
+	<meta itemprop="description" content="Treat Agents Like Infrastructure">
+	<meta itemprop="datePublished" content="2026-07-07T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-07-07T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1633">
+	<meta itemprop="image" content="https://sysid.github.io/images/share.png">
+	<meta itemprop="keywords" content="Ai,Development,Agents">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
-  <style>
-  body {
-    font-family: Verdana, sans-serif;
-    margin: auto;
-    padding: 20px;
-    max-width: 720px;
-    text-align: left;
-    background-color: #fff;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    line-height: 1.5;
-    color: #444;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  strong,
-  b {
-    color: #222;
-  }
-
-  a {
-    color: #3273dc;
-     
-  }
-
-  .title {
-    text-decoration: none;
-    border: 0;
-  }
-
-  .title span {
-    font-weight: 400;
-  }
-
-  nav a {
-    margin-right: 10px;
-  }
-
-  textarea {
-    width: 100%;
-    font-size: 16px;
-  }
-
-  input {
-    font-size: 16px;
-  }
-
-  content {
-    line-height: 1.6;
-  }
-
-  table {
-    width: 100%;
-  }
-
-  img {
-    max-width: 100%;
-  }
-
-  code {
-    padding: 2px 5px;
-    background-color: #f2f2f2;
-  }
-
-  pre code {
-    color: #222;
-    display: block;
-    padding: 20px;
-    white-space: pre-wrap;
-    font-size: 14px;
-    overflow-x: auto;
-  }
-
-  div.highlight pre {
-    background-color: initial;
-    color: initial;
-  }
-
-  div.highlight code {
-    background-color: unset;
-    color: unset;
-  }
-
-  blockquote {
-    border-left: 1px solid #999;
-    color: #222;
-    padding-left: 20px;
-    font-style: italic;
-  }
-
-  footer {
-    padding: 25px;
-    text-align: center;
-  }
-
-  .helptext {
-    color: #777;
-    font-size: small;
-  }
-
-  .errorlist {
-    color: #eba613;
-    font-size: small;
-  }
-
-   
-  ul.blog-posts {
-    list-style-type: none;
-    padding: unset;
-  }
-
-  ul.blog-posts li {
-    display: flex;
-  }
-
-  ul.blog-posts li span {
-    flex: 0 0 130px;
-  }
-
-  ul.blog-posts li a:visited {
-    color: #8b6fcb;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      background-color: #333;
-      color: #ddd;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    strong,
-    b {
-      color: #eee;
-    }
-
-    a {
-      color: #8cc2dd;
-    }
-
-    code {
-      background-color: #777;
-    }
-
-    pre code {
-      color: #ddd;
-    }
-
-    blockquote {
-      color: #ccc;
-    }
-
-    textarea,
-    input {
-      background-color: #252525;
-      color: #ddd;
-    }
-
-    .helptext {
-      color: #aaa;
-    }
-  }
-
-</style>
+  <link rel="preload" href="/fonts/source-serif-4-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/sysid.min.c0033feec6e7aa19ab4bf144efe1137d511930ab86d38391e2bf54bc467ad30e.css" integrity="sha256-wAM/7sbnqhmrS/FE7&#43;ETfVEZMKuG04OR4r9UvEZ60w4=">
+<link rel="stylesheet" href="/css/chroma-light.min.458f0b209e7b32727c308bd91b27f7aefb4ae4b76b3f2032c2f83b3fd43f7352.css" integrity="sha256-RY8LIJ57MnJ8MIvZGyf3rvtK5LdrPyAywvg7P9Q/c1I=" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/css/chroma-dark.min.d8ad658c02e1ff4f154ed92513da0a2763959be0a25adfd74e26f37b64eee8fd.css" integrity="sha256-2K1ljALh/08VTtklE9oKJ2OVm&#43;CiWt/XTibze2Tu6P0=" media="(prefers-color-scheme: dark)">
 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VH574W51S"></script>
       <script>
@@ -234,15 +65,13 @@
           gtag('config', 'G-8VH574W51S');
         }
       </script>
+<link rel="alternate" type="application/rss+xml" href="https://sysid.github.io/blog/index.xml" title="sysid blog" />
 
 </head>
 
 <body>
-  <header><a href="/" class="title">
-  <h2>sysid blog</h2>
-</a>
-<nav><a href="/">Home</a>
-
+  <header><a class="brand" href="/"><img src="/images/sheep.png" alt="" width="34" height="34"><span>sysid</span></a>
+<nav aria-label="Main">
 <a href="/blog">Blog</a>
 
 <a href="/agentic">Agentic</a>
@@ -256,12 +85,10 @@
   <main>
 
 <h1>Agent IAC</h1>
-<p>
-  <i>
-    <time datetime='2026-07-07' pubdate>
-      07 Jul, 2026
-    </time>
-  </i>
+<p class="meta">
+  <time datetime='2026-07-07'>7 July 2026</time>
+  <span>8 min read</span>
+  <span><a href="/blog/ai/">ai</a> · <a href="/blog/development/">development</a> · <a href="/blog/agents/">agents</a></span>
 </p>
 
 <content>
@@ -272,9 +99,9 @@
 <li>GitHub Copilot CLI because your employer sanctions it</li>
 <li>maybe a third harness for its ergonomics (e.g. Pi).</li>
 </ul>
-<p>Each of them wants its own instruction file, its own skills directory, its own MCP server config, its own permission model — in its own format, in its own location, evolving on its own schedule.</p>
+<p>Each of them wants its own instruction file, its own skills directory, its own MCP server config, its own permission model, in its own format, in its own location, evolving on its own schedule.</p>
 <p>How to manage this heterogeneity without getting mad?</p>
-<p>Treat agent configuration like infrastructure — canonical
+<p>Treat agent configuration like infrastructure: canonical
 sources in git, deterministic compilation into whatever each individual harness expects, and drift detection
 on a schedule.</p>
 <p>After five months I can say: It works for me and helps my sanity.</p>
@@ -298,11 +125,12 @@ on a schedule.</p>
 <li>Never hand-edit the right-hand side.</li>
 <li>Only edit intent on the left, then run <code>apply</code>, and verify with <code>diff</code>.</li>
 </ul>
-<p>If that sounds similar to Terraform, that is the point — the same reasons we
+<p>If that sounds similar to Terraform, that is the point. The same reasons we
 stopped hand-editing servers apply to hand-editing agent configs: silent drift, unreviewable state,
 and no way to answer &ldquo;why is this different on my other machine?&rdquo;</p>
 <h2 id="the-dimensions">The Dimensions</h2>
 <p>A comprehensive agent setup is not just one problem:</p>
+<div class="table-wrap">
 <table>
   <thead>
       <tr>
@@ -334,7 +162,7 @@ and no way to answer &ldquo;why is this different on my other machine?&rdquo;</p
       </tr>
       <tr>
           <td>Skill content</td>
-          <td><code>twskls</code> (private — 30+ personal skills, evals, review rules)</td>
+          <td><code>twskls</code> (private: 30+ personal skills, evals, review rules)</td>
           <td>personal repo</td>
       </tr>
       <tr>
@@ -344,30 +172,31 @@ and no way to answer &ldquo;why is this different on my other machine?&rdquo;</p
       </tr>
   </tbody>
 </table>
+</div>
 <p>The private repos are private for boring reasons (employer-specific skills, personal dotfiles), but
 their <em>mechanics</em> are what this article describes, and the two compilers that do the heavy lifting
 are open.</p>
 <h3 id="capabilities-profiles-compose-intent">Capabilities: Profiles compose intent</h3>
 <p>The heart of <code>twagent</code> is a <strong>registry + profiles</strong> model. Skills, MCP servers, and instruction
 templates are declared once; profiles bundle them; each agent names at least one global profile:</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#fff;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[profiles.core]
-</span></span><span style="display:flex;"><span>skills = [<span style="color:#d20;background-color:#fff0f0">&#34;twmux&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;skill-creator&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;bkmr-memory&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;tw-comprehend&#34;</span>, ...]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[profiles.work]            <span style="color:#888"># employer-specific bundle</span>
-</span></span><span style="display:flex;"><span>skills  = [<span style="color:#d20;background-color:#fff0f0">&#34;jira-creator&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;code-rationale&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;tw-aws-ecs-exec&#34;</span>, ...]
-</span></span><span style="display:flex;"><span>servers = [<span style="color:#d20;background-color:#fff0f0">&#34;mcp-atlassian&#34;</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[profiles.tw-claude]
-</span></span><span style="display:flex;"><span>extends = [<span style="color:#d20;background-color:#fff0f0">&#34;core&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;pr_review&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;web_research&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;java&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;rust&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;ideation&#34;</span>]
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[profiles.tw-copilot]
-</span></span><span style="display:flex;"><span>extends = [<span style="color:#d20;background-color:#fff0f0">&#34;core&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;pr_review&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;web_research&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;java&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;rust&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;work&#34;</span>, <span style="color:#d20;background-color:#fff0f0">&#34;ideation&#34;</span>]
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">profiles</span><span class="p">.</span><span class="nx">core</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">skills</span> <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;twmux&#34;</span><span class="p">,</span> <span class="s2">&#34;skill-creator&#34;</span><span class="p">,</span> <span class="s2">&#34;bkmr-memory&#34;</span><span class="p">,</span> <span class="s2">&#34;tw-comprehend&#34;</span><span class="p">,</span> <span class="p">...]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">profiles</span><span class="p">.</span><span class="nx">work</span><span class="p">]</span>            <span class="c"># employer-specific bundle</span>
+</span></span><span class="line"><span class="cl"><span class="nx">skills</span>  <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;jira-creator&#34;</span><span class="p">,</span> <span class="s2">&#34;code-rationale&#34;</span><span class="p">,</span> <span class="s2">&#34;tw-aws-ecs-exec&#34;</span><span class="p">,</span> <span class="p">...]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">servers</span> <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;mcp-atlassian&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">profiles</span><span class="p">.</span><span class="nx">tw-claude</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">extends</span> <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;core&#34;</span><span class="p">,</span> <span class="s2">&#34;pr_review&#34;</span><span class="p">,</span> <span class="s2">&#34;web_research&#34;</span><span class="p">,</span> <span class="s2">&#34;java&#34;</span><span class="p">,</span> <span class="s2">&#34;rust&#34;</span><span class="p">,</span> <span class="s2">&#34;ideation&#34;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">profiles</span><span class="p">.</span><span class="nx">tw-copilot</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">extends</span> <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;core&#34;</span><span class="p">,</span> <span class="s2">&#34;pr_review&#34;</span><span class="p">,</span> <span class="s2">&#34;web_research&#34;</span><span class="p">,</span> <span class="s2">&#34;java&#34;</span><span class="p">,</span> <span class="s2">&#34;rust&#34;</span><span class="p">,</span> <span class="s2">&#34;work&#34;</span><span class="p">,</span> <span class="s2">&#34;ideation&#34;</span><span class="p">]</span>
 </span></span></code></pre></div><p>Note what this buys: Copilot CLI has employer skills and the Atlassian MCP server; Claude
-Code does not. That difference is not an accident of which directory I happened to edit — it is one
+Code does not. That difference is not an accident of which directory I happened to edit. It is one
 word (<code>&quot;work&quot;</code>) in a reviewed, versioned file.</p>
 <p><code>twagent apply -G</code> materializes it; <code>twagent diff</code> tells when reality disagrees.</p>
 <p>A similar mechanism kills instruction-file duplication: <code>CLAUDE.md</code>, <code>copilot-instructions.md</code>, and
-Pi&rsquo;s <code>AGENTS.md</code> on my machine are three renders of <strong>one Jinja2 template</strong> — including harness specific quirks.</p>
+Pi&rsquo;s <code>AGENTS.md</code> on my machine are three renders of <strong>one Jinja2 template</strong>, including harness specific quirks.</p>
 <h3 id="security-two-layers">Security: Two layers</h3>
 <p>This is the dimension most personal setups skip entirely, but it deserves rigor. The design is <strong>defense in depth</strong>:</p>
 <ul>
@@ -375,14 +204,14 @@ Pi&rsquo;s <code>AGENTS.md</code> on my machine are three renders of <strong>one
 <a href="https://github.com/anthropic-experimental/sandbox-runtime">sandbox-runtime</a> enforces filesystem
 and network restrictions at the OS level. Bash commands run by the agent <strong>physically</strong> cannot read
 <code>~/.ssh</code> or call unapproved hosts.</li>
-<li><strong>Layer 2 (application):</strong> each harness&rsquo;s own permission model — deny rules for
+<li><strong>Layer 2 (application):</strong> each harness&rsquo;s own permission model: deny rules for
 <code>Read</code>/<code>Write</code>/<code>Edit</code> on credential paths, <code>WebFetch</code> domain allowlists, bash deny/ask lists.</li>
 </ul>
 <p>Why two layers?</p>
-<p>In Claude Code&rsquo;s native sandbox mode — the kernel wraps <strong>each Bash command</strong>, but not the agent
+<p>In Claude Code&rsquo;s native sandbox mode, the kernel wraps <strong>each Bash command</strong>, but not the agent
 process, so built-in tools (Read/Write/Edit) bypass Layer 1 and Layer 2 is then the only wall
 between doom and me.</p>
-<p>One can invert this by launching the whole agent inside the sandbox — which extends kernel
+<p>One can invert this by launching the whole agent inside the sandbox, which extends kernel
 enforcement to built-in tools and to any stdio MCP servers the agent spawns.</p>
 <p>But it costs: the outer policy must be broader, e.g. the agent writes its own state, reaches its
 API, spawns MCP servers.</p>
@@ -390,31 +219,31 @@ API, spawns MCP servers.</p>
 inner layer must weaken to survive (Claude Code ships an <code>enableWeakerNestedSandbox</code> setting for
 exactly this case).</p>
 <p>However, Layer 2 alone is not enough.</p>
-<p>Agent permission rules are best-effort — twsrt&rsquo;s threat model cites concrete Claude
+<p>Agent permission rules are best-effort: twsrt&rsquo;s threat model cites concrete Claude
 Code issues (#6631, #24846) where built-in-tool deny rules leaked. The layers are complementary,
 not redundant; <code>twsrt</code> compiles one canonical rule set into both, so they cannot drift apart.</p>
 <p>Does it work in practice?</p>
 <p>Twice during an <a href="https://www.anthropic.com/claude/fable">Fable</a> audit, my rules stopped the tooling: once
-writing a <code>.github/workflows/</code> file (CI files are code-execution-on-push — agents don&rsquo;t get to
+writing a <code>.github/workflows/</code> file (CI files are code-execution-on-push; agents don&rsquo;t get to
 write them), once reading the canonical security rules. Both denials were correct. Fable was
 blocked.</p>
 <p>A secure policy feels like occasional, explainable friction. But this is a good thing!</p>
 <h3 id="memory-keep-it-out-of-the-vendor">Memory: Keep it out of the vendor</h3>
 <p>Cross-session memory is the stickiest lock-in surface an agent vendor has. My memory lives in
-<a href="https://github.com/sysid/bkmr">bkmr</a> — SQLite full-text search plus local embeddings, exposed to
+<a href="https://github.com/sysid/bkmr">bkmr</a>: SQLite full-text search plus local embeddings, exposed to
 every harness through a skill and a passive logging hook. Switching harnesses costs me nothing
 memory-wise; the database is a file in a git repo.</p>
 <p>The memory is being used by agents and myself. I have been using it for knowledge management long
 before agents came along. Now I reap the benefit of this approach twice.</p>
 <h3 id="skills-the-rare-standard">Skills: the (rare) standard</h3>
-<p>Skills are markdown (<code>SKILL.md</code>) plus self-contained scripts — in my case often PEP 723 <code>uv run --script</code>
+<p>Skills are markdown (<code>SKILL.md</code>) plus self-contained scripts, in my case often PEP 723 <code>uv run --script</code>
 artifacts that carry their own dependency declarations, so a skill directory is copy-portable to
 any harness that can run <code>uv</code>.</p>
 <p>The <a href="https://agentskills.io">Agent Skills format</a> is a rare standard in the agentic realm,
 consumed by multiple harnesses; the entire skill investment survives a vendor change.</p>
 <p>Shared code
 between skills is vendored byte-identical with a <code>make check-shared</code> gate that fails the build on
-drift — self-containment is the portability strategy, and the gate is what makes vendoring safe.</p>
+drift. Self-containment is the portability strategy, and the gate is what makes vendoring safe.</p>
 <p>This gives me shared libraries <strong>and</strong> self-contained, copy-able skills.</p>
 <h2 id="is-it-over-engineered">Is it over-engineered?</h2>
 <p>To judge whether any of this is over-engineering, look at what exists.
@@ -427,7 +256,7 @@ However, MCP is the clearest illustration of the remaining gap: the <em>protocol
 but every harness still declares its servers in a differently-shaped config file in a different
 location.</li>
 <li><strong>Vendor-native distribution.</strong> Claude Code&rsquo;s plugin marketplaces distribute skills, commands,
-and MCP wiring cleanly — <em>within its harness</em>. The better a vendor&rsquo;s native mechanism, the
+and MCP wiring cleanly, <em>within its harness</em>. The better a vendor&rsquo;s native mechanism, the
 deeper the lock-in when your employer puts you in a second harness.</li>
 <li><strong>Content libraries.</strong> Collections like <a href="https://github.com/obra/superpowers">obra/superpowers</a>
 and <a href="https://github.com/anthropics/skills">anthropics/skills</a> solve <strong>what</strong> your agents should
@@ -454,7 +283,7 @@ Already implements the format standards <em>and</em> the deployment layer none o
 <h3 id="maintainability-future-proofness">Maintainability, Future-proofness</h3>
 <p>No lock-in: no vendor SDK in tooling, open formats at every boundary.
 Stack survives a vendor switch.
-However, any compiler chasing unstable targets inherits a maintenance treadmill — the same trade Terraform providers accept against cloud APIs.</p>
+However, any compiler chasing unstable targets inherits a maintenance treadmill: the same trade Terraform providers accept against cloud APIs.</p>
 <h2 id="drawbacks">Drawbacks</h2>
 <p>No free lunch!</p>
 <ol>
@@ -469,39 +298,33 @@ and demands understanding before overriding.</li>
 </ol>
 <h2 id="what-i-have-learned">What I have learned</h2>
 <ol>
-<li><strong>One canonical source per dimension</strong> — capabilities, security, skills, memory each get exactly
+<li><strong>One canonical source per dimension</strong>: capabilities, security, skills, memory each get exactly
 one home in git.</li>
 <li><strong>Compile, never copy.</strong> Hand-edited materialized config is drift waiting to happen.</li>
-<li><strong>Make <code>diff</code> a first-class verb</strong> with meaningful exit codes — then <em>put it on a clock</em>.
+<li><strong>Make <code>diff</code> a first-class verb</strong> with meaningful exit codes, then <em>put it on a clock</em>.
 Detection capability without scheduled execution found nothing for months.</li>
 <li><strong>Own subtrees, not entire files.</strong> Harness wstate or configuration files that &ldquo;merely also hold&rdquo; my config must
 survive my changes.</li>
-<li><strong>Bet on open formats</strong> — SKILL.md, MCP, markdown instructions — keep zero LLM-SDK imports
+<li><strong>Bet on open formats</strong> (SKILL.md, MCP, markdown instructions): keep zero LLM-SDK imports
 in your tooling. Model choice belongs to the harness, not the infrastructure.
 still delivered the two that mattered.</li>
 </ol>
 <h2 id="closing">Closing</h2>
 <p>This is one practitioner&rsquo;s setup, sample size one, and parts of it exist only because my work and
 personal environments force a multi-harness life.</p>
-<p>But the underlying idea is battle tested — it is discipline we trust from Terraform and GitOps.</p>
+<p>But the underlying idea is battle tested. It is discipline we trust from Terraform and GitOps.</p>
 <p><em>If a system&rsquo;s correctness matters, its configuration belongs in version control, its
 deployment belongs to a machine, and its drift belongs to a scheduled check.</em></p>
 <p>Agents are becoming the primary interface to our craft. They deserve the same discipline we learned to give other infrastructure.</p>
-<p>The public pieces — <a href="https://github.com/sysid/twsrt">twsrt</a>, <a href="https://github.com/sysid/twagent">twagent</a>, <a href="https://github.com/sysid/bkmr">bkmr</a> — are there if you want to study or reuse the mechanics.</p>
+<p>The public pieces (<a href="https://github.com/sysid/twsrt">twsrt</a>, <a href="https://github.com/sysid/twagent">twagent</a>, <a href="https://github.com/sysid/bkmr">bkmr</a>) are there if you want to study or reuse the mechanics.</p>
 
 </content>
-<p>
-  
-  <a href="/blog/ai/">#Ai</a>
-  
-  <a href="/blog/development/">#Development</a>
-  
-  <a href="/blog/agents/">#Agents</a>
-  
-</p>
 
   </main>
-  <footer>
+  <footer><img src="/images/sheep.png" alt="" width="20" height="20">
+<span>Copyright © 2017–2026, sysid.</span>
+<span><a href="https://sysid.github.io/blog/index.xml">RSS</a></span>
+
 </footer>
 
     

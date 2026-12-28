@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 262" role="img" aria-labelledby="t d">
+  <title id="t">Who waits for whom, with the callback in three places</title>
+  <desc id="d">Shielded inside the race: race exit waits for callback, callback for producer, producer for generator close, generator close for race exit, a deadlock. After the race: callback waits for race exit, race exit for worker thread, worker thread for callback, a deadlock. Beside the race: the outer exit waits for the callback and for the generator close, the generator close waits for the race exit, no cycle.</desc>
+  <style>
+    text { font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 14px; fill: #1c211e; text-anchor: middle; }
+    .head { font-weight: 600; font-size: 15px; }
+    .bad { fill: #a33a2a; font-weight: 600; }
+    .good { fill: #2c5e45; font-weight: 600; }
+    .bg { fill: #fafbfa; }
+    .box { fill: #e7efe9; stroke: #5b6660; }
+    .line { stroke-width: 2; fill: none; }
+    .cycle { stroke: #a33a2a; }
+    .free { stroke: #2c5e45; }
+    .tipbad { fill: #a33a2a; }
+    .tipgood { fill: #2c5e45; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #dde4df; }
+      .bad { fill: #ef9a8a; }
+      .good { fill: #8cc6a6; }
+      .bg { fill: #141816; }
+      .box { fill: #1e2924; stroke: #98a49d; }
+      .cycle { stroke: #ef9a8a; }
+      .free { stroke: #8cc6a6; }
+      .tipbad { fill: #ef9a8a; }
+      .tipgood { fill: #8cc6a6; }
+    }
+  </style>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tipbad" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tipgood" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <rect class="bg" width="780" height="262"/>
+
+  <g>
+    <text class="head" x="120" y="24">Inside the race, shielded</text>
+    <rect class="box" x="0.5" y="48" width="100" height="48" rx="4"/><text x="50" y="77">race exit</text>
+    <rect class="box" x="139.5" y="48" width="100" height="48" rx="4"/><text x="190" y="77">callback</text>
+    <rect class="box" x="139.5" y="152" width="100" height="48" rx="4"/><text x="190" y="173">producer in</text><text x="190" y="190">send()</text>
+    <rect class="box" x="0.5" y="152" width="100" height="48" rx="4"/><text x="50" y="173">generator</text><text x="50" y="190">close</text>
+    <path class="line cycle" marker-end="url(#b)" d="M102 72H137"/>
+    <path class="line cycle" marker-end="url(#b)" d="M190 98V149"/>
+    <path class="line cycle" marker-end="url(#b)" d="M138 176H103"/>
+    <path class="line cycle" marker-end="url(#b)" d="M50 150V99"/>
+    <text class="bad" x="120" y="230">deadlock</text>
+  </g>
+
+  <g transform="translate(270 0)">
+    <text class="head" x="120" y="24">After the race</text>
+    <rect class="box" x="0.5" y="48" width="100" height="48" rx="4"/><text x="50" y="77">callback</text>
+    <rect class="box" x="139.5" y="48" width="100" height="48" rx="4"/><text x="190" y="77">race exit</text>
+    <rect class="box" x="60" y="152" width="120" height="48" rx="4"/><text x="120" y="173">worker thread</text><text x="120" y="190">in queue.get()</text>
+    <path class="line cycle" marker-end="url(#b)" d="M102 72H137"/>
+    <path class="line cycle" marker-end="url(#b)" d="M190 98L155 149"/>
+    <path class="line cycle" marker-end="url(#b)" d="M85 150L50 99"/>
+    <text class="bad" x="120" y="230">deadlock</text>
+  </g>
+
+  <g transform="translate(540 0)">
+    <text class="head" x="120" y="24">Beside the race (4.0.0)</text>
+    <rect class="box" x="0.5" y="48" width="100" height="48" rx="4"/><text x="50" y="77">outer exit</text>
+    <rect class="box" x="139.5" y="48" width="100" height="48" rx="4"/><text x="190" y="77">callback</text>
+    <rect class="box" x="0.5" y="152" width="100" height="48" rx="4"/><text x="50" y="173">generator</text><text x="50" y="190">close</text>
+    <rect class="box" x="139.5" y="152" width="100" height="48" rx="4"/><text x="190" y="181">race exit</text>
+    <path class="line free" marker-end="url(#g)" d="M102 72H137"/>
+    <path class="line free" marker-end="url(#g)" d="M50 98V149"/>
+    <path class="line free" marker-end="url(#g)" d="M102 176H137"/>
+    <text class="good" x="120" y="230">no cycle</text>
+  </g>
+</svg>

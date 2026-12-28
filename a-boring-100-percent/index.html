@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://sysid.github.io/images/favicon.png" />
+<title>A Boring 100 Percent | sysid blog</title>
+<meta name="title" content="A Boring 100 Percent" />
+<meta name="description" content="A year-end note: how our team doubled output per head in a decade-old enterprise product with AI and proven habits." />
+<meta name="keywords" content="ai,development,productivity," />
+
+
+<meta property="og:url" content="https://sysid.github.io/a-boring-100-percent/">
+	<meta property="og:site_name" content="sysid blog">
+	<meta property="og:title" content="A Boring 100 Percent">
+	<meta property="og:description" content="A year-end note: how our team doubled output per head in a decade-old enterprise product with AI and proven habits.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2026-11-22T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-11-22T00:00:00+00:00">
+		<meta property="article:tag" content="Ai">
+		<meta property="article:tag" content="Development">
+		<meta property="article:tag" content="Productivity">
+		<meta property="og:image" content="https://sysid.github.io/images/share.png">
+
+
+
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://sysid.github.io/images/share.png">
+	<meta name="twitter:title" content="A Boring 100 Percent">
+	<meta name="twitter:description" content="A year-end note: how our team doubled output per head in a decade-old enterprise product with AI and proven habits.">
+
+
+
+
+	<meta itemprop="name" content="A Boring 100 Percent">
+	<meta itemprop="description" content="A year-end note: how our team doubled output per head in a decade-old enterprise product with AI and proven habits.">
+	<meta itemprop="datePublished" content="2026-11-22T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-11-22T00:00:00+00:00">
+	<meta itemprop="wordCount" content="748">
+	<meta itemprop="image" content="https://sysid.github.io/images/share.png">
+	<meta itemprop="keywords" content="Ai,Development,Productivity">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <link rel="preload" href="/fonts/source-serif-4-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/sysid.min.c0033feec6e7aa19ab4bf144efe1137d511930ab86d38391e2bf54bc467ad30e.css" integrity="sha256-wAM/7sbnqhmrS/FE7&#43;ETfVEZMKuG04OR4r9UvEZ60w4=">
+<link rel="stylesheet" href="/css/chroma-light.min.458f0b209e7b32727c308bd91b27f7aefb4ae4b76b3f2032c2f83b3fd43f7352.css" integrity="sha256-RY8LIJ57MnJ8MIvZGyf3rvtK5LdrPyAywvg7P9Q/c1I=" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/css/chroma-dark.min.d8ad658c02e1ff4f154ed92513da0a2763959be0a25adfd74e26f37b64eee8fd.css" integrity="sha256-2K1ljALh/08VTtklE9oKJ2OVm&#43;CiWt/XTibze2Tu6P0=" media="(prefers-color-scheme: dark)">
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VH574W51S"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-8VH574W51S');
+        }
+      </script>
+<link rel="alternate" type="application/rss+xml" href="https://sysid.github.io/blog/index.xml" title="sysid blog" />
+
+</head>
+
+<body>
+  <header><a class="brand" href="/"><img src="/images/sheep.png" alt="" width="34" height="34"><span>sysid</span></a>
+<nav aria-label="Main">
+<a href="/blog">Blog</a>
+
+<a href="/agentic">Agentic</a>
+
+<a href="/tools">Tools</a>
+
+<a href="/about">About</a>
+
+</nav>
+</header>
+  <main>
+
+<h1>A Boring 100 Percent</h1>
+<p class="meta">
+  <time datetime='2026-11-22'>22 November 2026</time>
+  <span>4 min read</span>
+  <span><a href="/blog/ai/">ai</a> · <a href="/blog/development/">development</a> · <a href="/blog/productivity/">productivity</a></span>
+</p>
+
+<content>
+  <p>The year should not end on a <a href="https://sysid.github.io/while-rome-burns-we-orchestrate-agents/">rant</a>, so here is my catharsis: a
+100 percent productivity gain with AI is possible outside greenfield projects and PoCs. I know
+because we did it.</p>
+<h2 id="the-metric">The metric</h2>
+<p>The metric is crude, which makes it hard to game.</p>
+<p>We do not count lines of code, pull requests or tickets closed. We do not report DORA metrics.
+We look at two numbers only: how many product services our team owns, and how many people are on
+the team.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+      <tr>
+          <th></th>
+          <th>Change in 2026</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Services owned</td>
+          <td>+50%</td>
+      </tr>
+      <tr>
+          <td>People on the team</td>
+          <td>-30%</td>
+      </tr>
+  </tbody>
+</table>
+</div>
+<p>That is a productivity increase of more than 100 percent.</p>
+<p>Owning a service means you run it, fix it at night and ship its features, and nobody asks how many
+PRs that took. The only way to improve the number is to take on more real work with the same or
+fewer people.</p>
+<h2 id="no-greenfield">No greenfield</h2>
+<p>Ours is a decade-old enterprise application that serves hundreds of thousands of customers. It
+carries all the warts you would expect after ten years and many teams: dozens of repositories and
+services, each with its own history and conventions.</p>
+<p>That matters. A greenfield project is an easy place for an LLM to shine. Our setup is the
+opposite, and it is the reality most of us work in. If a gain shows up there, it is not a trick of
+circumstances.</p>
+<h2 id="what-we-skipped">What we skipped</h2>
+<p>For most of the year it did not feel like success. It felt slow.</p>
+<p>Colleagues in other teams wrote entire MCP servers and agent orchestrators, wired LSP into their
+agents, tuned harnesses and tried dozens of new skills the week they appeared. We did almost none
+of that, and at times it was a little embarrassing to sit in the meeting where everybody showed
+their latest setup in pursuit of <em>AI-native</em> enlightenment.</p>
+<p>What we did was boring. We worked through our backlog, took over more services and shipped our
+feature increments. We used every new LLM as it arrived, but we never asked our Product Owner to
+slow down while we figured out AI.</p>
+<p>I do not claim the others are wrong. Some of it might pay off, and maybe we will copy some of it
+next year. It is just not what we think creates the business value we are being paid for.</p>
+<h2 id="our-setup">Our setup</h2>
+<p>Our setup is short: mostly GitHub Copilot with Opus, plus a tiny handful of skills we wrote for
+recurring tasks in our own codebase. That is all.</p>
+<p>Beyond that, everybody finds their own way of working with the agent. Time spent learning how to
+work with it pays off better than time spent building tooling, hooks and skills around it. All of
+that becomes obsolete with the next model generation anyway.</p>
+<p>The rule for anything new is just as short: if it works without fuss, it goes into our standard
+workflow. If it needs fuss, we drop it.</p>
+<p>Everything else stayed as it was. Every change goes through a pull request and a human review. We
+still understand our codebase and can explain every change we merge. The agent writes a lot of our
+code now, helps us understand and evaluate concepts, and reviews PRs against guidelines the team
+agreed on. It runs inside the quality habits we already had and makes them faster.</p>
+<h2 id="sceptics">Sceptics</h2>
+<p>We had AI sceptics on the team, and they did not embrace agents with enthusiasm. The sceptics
+eventually saw the backlog shrink, saw a new service land in our ownership without drama, and
+started using agents for the same reasons as everybody else.</p>
+<p>Results convince better than demos.</p>
+<h2 id="the-loop">The loop</h2>
+<p>Our trajectory still points upwards, and that is the part I find most interesting.</p>
+<p>We take on more work. To cope, we pull the new tasks into our standard workflow. A standard
+workflow lets us simplify: fewer special cases, fewer one-off scripts, more of the codebase looking
+the same. Simpler code is easier for the agent
+and for us, which frees capacity for more work. Then the loop starts again.</p>
+<p>Each round is small, and none of them would make a conference talk. After a year they add up to a
+factor of two. I do not know where it ends.</p>
+<p>So the story is a modest one. It took no swarm of agents and no transformation programme. It took
+tools that work, proven habits, and a stubborn focus on quality and on what the customer gets.</p>
+<p>What is your 2026 success story?</p>
+
+</content>
+
+  </main>
+  <footer><img src="/images/sheep.png" alt="" width="20" height="20">
+<span>Copyright © 2017–2026, sysid.</span>
+<span><a href="https://sysid.github.io/blog/index.xml">RSS</a></span>
+
+</footer>
+
+    
+</body>
+
+</html>

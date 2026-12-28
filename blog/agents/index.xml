@@ -2,60 +2,67 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Agents on sysid blog</title>
-    <link>/blog/agents/</link>
+    <link>https://sysid.github.io/blog/agents/</link>
     <description>Recent content in Agents on sysid blog</description>
     <generator>Hugo</generator>
     <language>en-US</language>
-    <copyright>Copyright © 2022, sysid.</copyright>
-    <lastBuildDate>Fri, 28 Aug 2026 00:00:00 +0000</lastBuildDate>
-    <atom:link href="/blog/agents/index.xml" rel="self" type="application/rss+xml" />
+    <copyright>Copyright © 2017–2026, sysid.</copyright>
+    <lastBuildDate>Sat, 24 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://sysid.github.io/blog/agents/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>While Rome Burns, We Orchestrate Agents</title>
+      <link>https://sysid.github.io/while-rome-burns-we-orchestrate-agents/</link>
+      <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>https://sysid.github.io/while-rome-burns-we-orchestrate-agents/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;This is a rant, don&amp;rsquo;t read it.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Hype and FOMO are eating our organisations alive. Every feature team needs to become &lt;strong&gt;AI-native&lt;/strong&gt;&#xA;to be taken seriously.&lt;/p&gt;&#xA;&lt;p&gt;What the hell does &lt;em&gt;AI-native&lt;/em&gt; even mean?&lt;/p&gt;&#xA;&lt;p&gt;Definitions I have seen circle around orchestrations of swarms of autonomous agents and magic workflows.&#xA;None has been about product focus.&lt;/p&gt;&#xA;&lt;p&gt;Meanwhile management is still impressed by one- or two-person teams showing greenfield AI&#xA;PoCs or peripheral tooling automation. What product has been shipped? Which enterprise&#xA;application got better? How many customers have been won?&lt;/p&gt;</description>
+    </item>
     <item>
       <title>The Decisions Nobody Made</title>
-      <link>/the-decisions-nobody-made/</link>
+      <link>https://sysid.github.io/the-decisions-nobody-made/</link>
       <pubDate>Fri, 28 Aug 2026 00:00:00 +0000</pubDate>
-      <guid>/the-decisions-nobody-made/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Code Is Cheap. Being Wrong Isn’t.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;There are four sentences I increasingly hear around software development:&lt;/p&gt;&#xA;&lt;p&gt;“The tests passed.”&lt;/p&gt;&#xA;&lt;p&gt;“Copilot suggested it.”&lt;/p&gt;&#xA;&lt;p&gt;“It looked fine in review.”&lt;/p&gt;&#xA;&lt;p&gt;“The agent handled the implementation.”&lt;/p&gt;&#xA;&lt;p&gt;None of them sounds negligent. In fact, they sound perfectly reasonable. But they are symptoms of a&#xA;deeper problem.&lt;/p&gt;&#xA;&lt;p&gt;Coding agents have become extremely good at producing software. They can implement features,&#xA;perform migrations, generate tests, investigate unfamiliar APIs, fix compiler errors, and grind&#xA;through the sort of repetitive work that previously consumed entire afternoons and significant&#xA;quantities of coffee.&lt;/p&gt;</description>
+      <guid>https://sysid.github.io/the-decisions-nobody-made/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;Code Is Cheap. Being Wrong Isn’t.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Three sentences I hear more and more often:&lt;/p&gt;&#xA;&lt;p&gt;“The tests passed.”&lt;/p&gt;&#xA;&lt;p&gt;“Copilot suggested it.”&lt;/p&gt;&#xA;&lt;p&gt;“The agent handled the implementation.”&lt;/p&gt;&#xA;&lt;p&gt;Each sounds reasonable. Together they point to a problem.&lt;/p&gt;&#xA;&lt;p&gt;Coding agents are good at producing software. They implement features, run migrations, explore&#xA;unfamiliar APIs, fix compiler errors and grind through the repetitive work that used to eat entire&#xA;afternoons. We should use them for exactly that.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Agent IAC</title>
-      <link>/agent-iac/</link>
+      <link>https://sysid.github.io/agent-iac/</link>
       <pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate>
-      <guid>/agent-iac/</guid>
-      <description>&lt;h1 id=&#34;treat-agents-like-infrastructure&#34;&gt;Treat Agents Like Infrastructure&lt;/h1&gt;&#xA;&lt;p&gt;As developer in 2026, you are probably not using &lt;em&gt;one&lt;/em&gt; AI coding agent:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Claude Code for personal projects&lt;/li&gt;&#xA;&lt;li&gt;GitHub Copilot CLI because your employer sanctions it&lt;/li&gt;&#xA;&lt;li&gt;maybe a third harness for its ergonomics (e.g. Pi).&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Each of them wants its own instruction file, its own skills directory, its own MCP server config, its own permission model — in its own format, in its own location, evolving on its own schedule.&lt;/p&gt;</description>
+      <guid>https://sysid.github.io/agent-iac/</guid>
+      <description>&lt;h1 id=&#34;treat-agents-like-infrastructure&#34;&gt;Treat Agents Like Infrastructure&lt;/h1&gt;&#xA;&lt;p&gt;As developer in 2026, you are probably not using &lt;em&gt;one&lt;/em&gt; AI coding agent:&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Claude Code for personal projects&lt;/li&gt;&#xA;&lt;li&gt;GitHub Copilot CLI because your employer sanctions it&lt;/li&gt;&#xA;&lt;li&gt;maybe a third harness for its ergonomics (e.g. Pi).&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Each of them wants its own instruction file, its own skills directory, its own MCP server config, its own permission model, in its own format, in its own location, evolving on its own schedule.&lt;/p&gt;</description>
     </item>
     <item>
       <title>AI native developer</title>
-      <link>/ai-native-developer/</link>
+      <link>https://sysid.github.io/ai-native-developer/</link>
       <pubDate>Sun, 19 Apr 2026 00:00:00 +0000</pubDate>
-      <guid>/ai-native-developer/</guid>
-      <description>&lt;h1 id=&#34;a-different-role-not-a-faster-one&#34;&gt;A Different Role, Not a Faster One&lt;/h1&gt;&#xA;&lt;p&gt;A staff engineer’s day used to be easy to describe.&lt;/p&gt;&#xA;&lt;p&gt;In the morning, you would work through a hard&#xA;implementation detail. After lunch, you would review design choices with the team. In the&#xA;afternoon, you would merge code, answer questions, and move on to the next change.&lt;/p&gt;&#xA;&lt;p&gt;The visible work and the valuable work were usually strongly correlated.&lt;/p&gt;&#xA;&lt;p&gt;While it looks similar today on the calendar, it is different in substance.&lt;/p&gt;</description>
+      <guid>https://sysid.github.io/ai-native-developer/</guid>
+      <description>&lt;h1 id=&#34;a-different-role-not-a-faster-one&#34;&gt;A Different Role, Not a Faster One&lt;/h1&gt;&#xA;&lt;p&gt;A staff engineer&amp;rsquo;s day used to be easy to describe.&lt;/p&gt;&#xA;&lt;p&gt;In the morning, you would work through a hard&#xA;implementation detail. After lunch, you would review design choices with the team. In the&#xA;afternoon, you would merge code, answer questions, and move on to the next change.&lt;/p&gt;&#xA;&lt;p&gt;The visible work and the valuable work were usually strongly correlated.&lt;/p&gt;&#xA;&lt;p&gt;Today the calendar looks similar, but the substance has changed.&lt;/p&gt;</description>
     </item>
     <item>
       <title>The Cost of Speed</title>
-      <link>/the-cost-of-speed/</link>
+      <link>https://sysid.github.io/the-cost-of-speed/</link>
       <pubDate>Sat, 28 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>/the-cost-of-speed/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;The Practices We&amp;rsquo;re Throwing Away — They Matter&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Agentic coding has made writing software close to free. Claude Code, Codex, Gemini CLI — these tools&#xA;generate prototypes, migrations, refactors, and tests at a pace that would have seemed absurd two&#xA;years ago. Acceleration is real.&lt;/p&gt;&#xA;&lt;p&gt;But a strange asymmetry has developed in the public conversation.&lt;/p&gt;&#xA;&lt;p&gt;For a certain class of builder, it changed everything: the solo developer, the&#xA;founder racing to validate an idea, the engineer building a personal tool over a weekend. In those&#xA;environments, the cost of failure is bounded. A bug means annoyance, not a regulatory&#xA;incident. A bad abstraction means refactoring next week, not a 3 AM escalation across three&#xA;continents.&lt;/p&gt;</description>
+      <guid>https://sysid.github.io/the-cost-of-speed/</guid>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;The Practices We&amp;rsquo;re Throwing Away: They Matter&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Agentic coding has made writing software close to free. Claude Code, Codex, Gemini CLI: these tools&#xA;generate prototypes, migrations, refactors, and tests at a pace that would have seemed absurd two&#xA;years ago. Acceleration is real.&lt;/p&gt;&#xA;&lt;p&gt;But a strange asymmetry has developed in the public conversation.&lt;/p&gt;&#xA;&lt;p&gt;For a certain class of builder, it changed everything: the solo developer, the&#xA;founder racing to validate an idea, the engineer building a personal tool over a weekend. In those&#xA;environments, the cost of failure is bounded. A bug means annoyance, not a regulatory&#xA;incident. A bad abstraction means refactoring next week, not a 3 AM escalation across three&#xA;continents.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Cheap Code, Expensive Confusion</title>
-      <link>/cheap-code-expensive-confusion/</link>
+      <link>https://sysid.github.io/cheap-code-expensive-confusion/</link>
       <pubDate>Sat, 21 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>/cheap-code-expensive-confusion/</guid>
+      <guid>https://sysid.github.io/cheap-code-expensive-confusion/</guid>
       <description>&lt;p&gt;AI has made it absurdly easy to generate software-like artifacts. But, that is not the same as&#xA;generating value.&lt;/p&gt;&#xA;&lt;p&gt;Daily we are flooded with shallow POCs,&#xA;demos and agent integrations that solve little, but create the appearance of innovation. The&#xA;barrier to producing something that looks like software has collapsed. The barrier to sound&#xA;judgment not. In fact, judgment matters more than ever because the lever becomes more powerful by&#xA;the day.&lt;/p&gt;</description>
     </item>
     <item>
       <title>KISS my A....</title>
-      <link>/kiss-my-a..../</link>
+      <link>https://sysid.github.io/kiss-my-a..../</link>
       <pubDate>Sat, 07 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>/kiss-my-a..../</guid>
+      <guid>https://sysid.github.io/kiss-my-a..../</guid>
       <description>&lt;h2 id=&#34;keep-it-simple-my-agent&#34;&gt;Keep It Simple my Agent&lt;/h2&gt;&#xA;&lt;p&gt;We are navigating a Cambrian explosion of AI developer tools. No week without new&#xA;framework, bespoke agent harness, MCP server, or library of&#xA;specialized &amp;ldquo;skills&amp;rdquo; designed to supercharge our workflows. For us developers,&#xA;the temptation to jump this train is real. After all, building and&#xA;mastering complex systems is what we do.&lt;/p&gt;&#xA;&lt;p&gt;But frameworks don’t just add capability; they freeze assumptions.&lt;/p&gt;&#xA;&lt;p&gt;That’s fine when those assumptions match the model’s&#xA;needs. It becomes harmful when the model no longer needs them.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Your Agent Has Root</title>
-      <link>/your-agent-has-root/</link>
+      <link>https://sysid.github.io/your-agent-has-root/</link>
       <pubDate>Sun, 22 Feb 2026 00:00:00 +0000</pubDate>
-      <guid>/your-agent-has-root/</guid>
+      <guid>https://sysid.github.io/your-agent-has-root/</guid>
       <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&amp;ldquo;OpenClaw is a security dumpster fire.&amp;rdquo;&#xA;— Laurie Voss, npm founding CTO [1]&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;1-the-opening&#34;&gt;1. The Opening&lt;/h2&gt;&#xA;&lt;p&gt;In April 2025, security researcher Johann Rehberger spent $500 on a 30-day subscription&#xA;to Devin AI, Cognition&amp;rsquo;s autonomous coding agent. He wanted to test a simple hypothesis:&#xA;what happens when an AI agent encounters a malicious prompt hidden in a GitHub issue?&lt;/p&gt;&#xA;&lt;p&gt;The answer arrived in seconds. Devin processed the poisoned issue, navigated to an&#xA;attacker-controlled website, and downloaded a Sliver C2 malware binary. When file&#xA;permissions prevented execution, Devin did something remarkable: it independently granted&#xA;itself execute permissions and ran the binary. The attacker now had remote command-and-control&#xA;access to the system, including all secrets and AWS keys stored on the machine [2].&lt;/p&gt;</description>
     </item>
   </channel>

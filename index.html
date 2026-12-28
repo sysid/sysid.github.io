@@ -2,236 +2,93 @@
 <html lang="en-US">
 
 <head>
-	<meta name="generator" content="Hugo 0.161.1">
   <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="shortcut icon" href="/images/favicon.png" />
+<link rel="shortcut icon" href="https://sysid.github.io/images/favicon.png" />
 <title>sysid blog</title>
 <meta name="title" content="sysid blog" />
 <meta name="description" content="sysid blog" />
-<meta name="keywords" content="agents,ai,async,development,knowledge_management,learning,machine learning,math,openai,optimization,oss,productivity,puzzle,pyomo,python,rust,scheduling,security,semantic search,society,software development,work," />
+<meta name="keywords" content="agents,ai,async,development,knowledge_management,learning,machine learning,math,open source,openai,optimization,oss,productivity,puzzle,pyomo,python,rust,scheduling,security,semantic search,server sent events,society,software architecture,software development,work," />
 
 
-<meta property="og:url" content="/">
-  <meta property="og:site_name" content="sysid blog">
-  <meta property="og:title" content="sysid blog">
-  <meta property="og:description" content="Things for my later self We are creatures of the earth, and like the earth it often takes heat and pressure to create a diamond.
-– Ajahn Vimalo, Buddhist Monk, 2022
-Engineering is communication.
-Writing forces clarity.
-Organizations, like computer systems, scale by avoiding coordination.
-Simplicity is a property of systems. Systems include people and processes.
-Do it, then do it right, then do it better. Momentum creates clarity. Analysis paralysis creates nothing.">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="website">
-    <meta property="og:image" content="/images/share.png">
-
-
-
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="/images/share.png">
-  <meta name="twitter:title" content="sysid blog">
-  <meta name="twitter:description" content="Things for my later self We are creatures of the earth, and like the earth it often takes heat and pressure to create a diamond.
-– Ajahn Vimalo, Buddhist Monk, 2022
-Engineering is communication.
-Writing forces clarity.
-Organizations, like computer systems, scale by avoiding coordination.
-Simplicity is a property of systems. Systems include people and processes.
-Do it, then do it right, then do it better. Momentum creates clarity. Analysis paralysis creates nothing.">
+<meta property="og:url" content="https://sysid.github.io/">
+	<meta property="og:site_name" content="sysid blog">
+	<meta property="og:title" content="sysid blog">
+	<meta property="og:description" content="Things for my later self Engineering is communication and writing forces clarity.
+Organizations and computer systems scale by avoiding coordination.
+Simplicity is a property of systems and systems include people and processes.
+Do it, then do it right, then do it better. Momentum creates clarity. Analysis paralysis creates nothing.
+Dwelling on things you cannot control creates anxiety without agency.
+PRs are devious, they focus attention on “do we build the bridge correct” instead of “do we need a bridge”
+The best tool for the job is the least-worst tool across many jobs. Simplify!
+Java is a great language because it’s boring.
+Monoliths remain good. Microservices require justification.
+So is Postgres, it’s hard to beat decades of RDBMS research and improvements.
+ORMs are evil. Just write SQL.
+Abstractions don’t remove complexity. They move it to the day you’re on call.
+Duplication is far cheaper than the wrong abstraction.”
+Don’t re-write things that work.
+Code comments ARE useful.
+The fastest code is code that never runs.">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="website">
+		<meta property="og:image" content="https://sysid.github.io/images/share.png">
 
 
 
 
-  <meta itemprop="name" content="sysid blog">
-  <meta itemprop="description" content="Things for my later self We are creatures of the earth, and like the earth it often takes heat and pressure to create a diamond.
-– Ajahn Vimalo, Buddhist Monk, 2022
-Engineering is communication.
-Writing forces clarity.
-Organizations, like computer systems, scale by avoiding coordination.
-Simplicity is a property of systems. Systems include people and processes.
-Do it, then do it right, then do it better. Momentum creates clarity. Analysis paralysis creates nothing.">
-  <meta itemprop="datePublished" content="2026-08-28T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2026-08-28T00:00:00+00:00">
-  <meta itemprop="wordCount" content="209">
-  <meta itemprop="image" content="/images/share.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://sysid.github.io/images/share.png">
+	<meta name="twitter:title" content="sysid blog">
+	<meta name="twitter:description" content="Things for my later self Engineering is communication and writing forces clarity.
+Organizations and computer systems scale by avoiding coordination.
+Simplicity is a property of systems and systems include people and processes.
+Do it, then do it right, then do it better. Momentum creates clarity. Analysis paralysis creates nothing.
+Dwelling on things you cannot control creates anxiety without agency.
+PRs are devious, they focus attention on “do we build the bridge correct” instead of “do we need a bridge”
+The best tool for the job is the least-worst tool across many jobs. Simplify!
+Java is a great language because it’s boring.
+Monoliths remain good. Microservices require justification.
+So is Postgres, it’s hard to beat decades of RDBMS research and improvements.
+ORMs are evil. Just write SQL.
+Abstractions don’t remove complexity. They move it to the day you’re on call.
+Duplication is far cheaper than the wrong abstraction.”
+Don’t re-write things that work.
+Code comments ARE useful.
+The fastest code is code that never runs.">
+
+
+
+
+	<meta itemprop="name" content="sysid blog">
+	<meta itemprop="description" content="Things for my later self Engineering is communication and writing forces clarity.
+Organizations and computer systems scale by avoiding coordination.
+Simplicity is a property of systems and systems include people and processes.
+Do it, then do it right, then do it better. Momentum creates clarity. Analysis paralysis creates nothing.
+Dwelling on things you cannot control creates anxiety without agency.
+PRs are devious, they focus attention on “do we build the bridge correct” instead of “do we need a bridge”
+The best tool for the job is the least-worst tool across many jobs. Simplify!
+Java is a great language because it’s boring.
+Monoliths remain good. Microservices require justification.
+So is Postgres, it’s hard to beat decades of RDBMS research and improvements.
+ORMs are evil. Just write SQL.
+Abstractions don’t remove complexity. They move it to the day you’re on call.
+Duplication is far cheaper than the wrong abstraction.”
+Don’t re-write things that work.
+Code comments ARE useful.
+The fastest code is code that never runs.">
+	<meta itemprop="datePublished" content="2026-12-28T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-28T00:00:00+00:00">
+	<meta itemprop="wordCount" content="164">
+	<meta itemprop="image" content="https://sysid.github.io/images/share.png">
 <meta name="referrer" content="no-referrer-when-downgrade" />
 
-  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="sysid blog" />
-  <style>
-  body {
-    font-family: Verdana, sans-serif;
-    margin: auto;
-    padding: 20px;
-    max-width: 720px;
-    text-align: left;
-    background-color: #fff;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    line-height: 1.5;
-    color: #444;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  strong,
-  b {
-    color: #222;
-  }
-
-  a {
-    color: #3273dc;
-     
-  }
-
-  .title {
-    text-decoration: none;
-    border: 0;
-  }
-
-  .title span {
-    font-weight: 400;
-  }
-
-  nav a {
-    margin-right: 10px;
-  }
-
-  textarea {
-    width: 100%;
-    font-size: 16px;
-  }
-
-  input {
-    font-size: 16px;
-  }
-
-  content {
-    line-height: 1.6;
-  }
-
-  table {
-    width: 100%;
-  }
-
-  img {
-    max-width: 100%;
-  }
-
-  code {
-    padding: 2px 5px;
-    background-color: #f2f2f2;
-  }
-
-  pre code {
-    color: #222;
-    display: block;
-    padding: 20px;
-    white-space: pre-wrap;
-    font-size: 14px;
-    overflow-x: auto;
-  }
-
-  div.highlight pre {
-    background-color: initial;
-    color: initial;
-  }
-
-  div.highlight code {
-    background-color: unset;
-    color: unset;
-  }
-
-  blockquote {
-    border-left: 1px solid #999;
-    color: #222;
-    padding-left: 20px;
-    font-style: italic;
-  }
-
-  footer {
-    padding: 25px;
-    text-align: center;
-  }
-
-  .helptext {
-    color: #777;
-    font-size: small;
-  }
-
-  .errorlist {
-    color: #eba613;
-    font-size: small;
-  }
-
-   
-  ul.blog-posts {
-    list-style-type: none;
-    padding: unset;
-  }
-
-  ul.blog-posts li {
-    display: flex;
-  }
-
-  ul.blog-posts li span {
-    flex: 0 0 130px;
-  }
-
-  ul.blog-posts li a:visited {
-    color: #8b6fcb;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    body {
-      background-color: #333;
-      color: #ddd;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    strong,
-    b {
-      color: #eee;
-    }
-
-    a {
-      color: #8cc2dd;
-    }
-
-    code {
-      background-color: #777;
-    }
-
-    pre code {
-      color: #ddd;
-    }
-
-    blockquote {
-      color: #ccc;
-    }
-
-    textarea,
-    input {
-      background-color: #252525;
-      color: #ddd;
-    }
-
-    .helptext {
-      color: #aaa;
-    }
-  }
-
-</style>
+  <link rel="alternate" type="application/rss+xml" href="https://sysid.github.io/index.xml" title="sysid blog" />
+  <link rel="preload" href="/fonts/source-serif-4-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/sysid.min.c0033feec6e7aa19ab4bf144efe1137d511930ab86d38391e2bf54bc467ad30e.css" integrity="sha256-wAM/7sbnqhmrS/FE7&#43;ETfVEZMKuG04OR4r9UvEZ60w4=">
+<link rel="stylesheet" href="/css/chroma-light.min.458f0b209e7b32727c308bd91b27f7aefb4ae4b76b3f2032c2f83b3fd43f7352.css" integrity="sha256-RY8LIJ57MnJ8MIvZGyf3rvtK5LdrPyAywvg7P9Q/c1I=" media="not all and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/css/chroma-dark.min.d8ad658c02e1ff4f154ed92513da0a2763959be0a25adfd74e26f37b64eee8fd.css" integrity="sha256-2K1ljALh/08VTtklE9oKJ2OVm&#43;CiWt/XTibze2Tu6P0=" media="(prefers-color-scheme: dark)">
 
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-8VH574W51S"></script>
       <script>
@@ -248,14 +105,12 @@ Do it, then do it right, then do it better. Momentum creates clarity. Analysis p
         }
       </script>
 
+	<meta name="generator" content="Hugo 0.172.4">
 </head>
 
 <body>
-  <header><a href="/" class="title">
-  <h2>sysid blog</h2>
-</a>
-<nav><a href="/">Home</a>
-
+  <header><a class="brand" href="/"><img src="/images/sheep.png" alt="" width="34" height="34"><span>sysid</span></a>
+<nav aria-label="Main">
 <a href="/blog">Blog</a>
 
 <a href="/agentic">Agentic</a>
@@ -268,55 +123,48 @@ Do it, then do it right, then do it better. Momentum creates clarity. Analysis p
 </header>
   <main>
 <h1 id="things-for-my-later-self">Things for my later self</h1>
-<figure class="center"><a href="/finding-the-way-with-tsp//"><img src="/munggoggo.1000.color.svg" width="100%"></a>
+<figure class="center"><a href="/finding-the-way-with-tsp//"><img src="/munggoggo.landing.svg" width="280"></a>
 </figure>
 
-<hr>
-<p><em>We are creatures of the earth, and like the earth it often takes heat and pressure to create a diamond.</em></p>
-<p>&ndash; Ajahn Vimalo, Buddhist Monk, 2022</p>
-<hr>
 <ul>
 <li>
-<p>Engineering is communication.</p>
+<p>Engineering is communication and writing forces clarity.</p>
 </li>
 <li>
-<p>Writing forces clarity.</p>
+<p>Organizations and computer systems scale by avoiding coordination.</p>
 </li>
 <li>
-<p>Organizations, like computer systems, scale by avoiding coordination.</p>
-</li>
-<li>
-<p>Simplicity is a property of systems. Systems include people and processes.</p>
+<p>Simplicity is a property of systems and systems include people and processes.</p>
 </li>
 <li>
 <p>Do it, then do it right, then do it better. Momentum creates clarity. Analysis paralysis creates nothing.</p>
 </li>
 <li>
-<p>Monoliths remain good. Microservices require justification.</p>
+<p>Dwelling on things you cannot control creates anxiety without agency.</p>
 </li>
 <li>
-<p>Microservices are tools to avoid coordination.</p>
+<p>PRs are devious, they focus attention on &ldquo;do we build the bridge correct&rdquo; instead of &ldquo;do we need a bridge&rdquo;</p>
 </li>
 <li>
 <p>The best tool for the job is the least-worst tool across many jobs. Simplify!</p>
 </li>
 <li>
-<p>Java is a great language because it&rsquo;s boring! So is Postgres.</p>
+<p>Java is a great language because it&rsquo;s boring.</p>
 </li>
 <li>
-<p>It&rsquo;s hard to beat decades of RDBMS research and improvements.</p>
+<p>Monoliths remain good. Microservices require justification.</p>
 </li>
 <li>
-<p>Every abstraction is a bet that you won&rsquo;t need to understand what’s underneath.</p>
-</li>
-<li>
-<p>Corollary: Abstractions don’t remove complexity. They move it to the day you’re on call.</p>
-</li>
-<li>
-<p>There is no pride in managing or understanding complexity.</p>
+<p>So is Postgres, it&rsquo;s hard to beat decades of RDBMS research and improvements.</p>
 </li>
 <li>
 <p>ORMs are evil. Just write SQL.</p>
+</li>
+<li>
+<p>Abstractions don’t remove complexity. They move it to the day you’re on call.</p>
+</li>
+<li>
+<p>Duplication is far cheaper than the wrong abstraction.”</p>
 </li>
 <li>
 <p>Don&rsquo;t re-write things that work.</p>
@@ -325,19 +173,16 @@ Do it, then do it right, then do it better. Momentum creates clarity. Analysis p
 <p>Code comments ARE useful.</p>
 </li>
 <li>
-<p>Dwelling on variables you cannot control creates anxiety without agency.</p>
-</li>
-<li>
 <p>The fastest code is code that never runs.</p>
-</li>
-<li>
-<p>PRs are devious, they focus attention on &ldquo;do we build the bridge correct&rdquo; instead of &ldquo;do we need a bridge&rdquo;</p>
 </li>
 </ul>
 
 
   </main>
-  <footer>
+  <footer><img src="/images/sheep.png" alt="" width="20" height="20">
+<span>Copyright © 2017–2026, sysid.</span>
+<span><a href="https://sysid.github.io/blog/index.xml">RSS</a></span>
+
 </footer>
 
     
