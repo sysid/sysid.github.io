@@ -97,7 +97,8 @@
   <blockquote>
 <p>&ldquo;Server Side code is not complicated to implement.&rdquo; (me, May 2020)</p>
 </blockquote>
-<p>In the week leading up to December 27, 2026, a Python library I wrote for a throw-away dashboard
+<p>In the week leading up to December 27, 2026, a <a href="https://github.com/sysid/sse-starlette">Python
+library</a> I wrote for a throw-away dashboard
 was downloaded 107 million times [1].</p>
 <p>In early 2020, a few fellow engineers and I wanted to watch solar power generation and EV charging
 in our lab in real time. The data flowed in one direction, from the power meters to the browser.
@@ -105,7 +106,7 @@ WebSockets seemed like overkill.</p>
 <p>Server-Sent Events (SSE) were a good fit. Plain HTTP, plain text, and a connection that stays open.</p>
 <p>Starlette had no ready-made response type for SSE, so I wrote one. The first version of
 sse-starlette was 215 lines long. I committed and released it on the same day.</p>
-<p>In May, I wrote a blog post about it [2]. I even warned readers about a potential problem. Proxies
+<p>In May, I wrote a <a href="http://localhost:1313/server-sent-events">blog post</a> about it [2]. I even warned readers about a potential problem. Proxies
 sometimes close idle connections.</p>
 <p>I had warned the world about streams that end too early. Most of the difficult bugs in the years
 that followed involved streams that refused to end at all.</p>
@@ -165,7 +166,7 @@ three years. Yes, I should have used <code>grep</code>.</p>
 unfashionable part of the HTML standard, turned out to be a good way to deliver it. In November 2024
 Anthropic published the Model Context Protocol (MCP). Its Python SDK depends on sse-starlette, and
 agent frameworks such as <code>openai-agents</code> and <code>claude-agent-sdk</code> depend on the SDK.</p>
-<p>Every installation of the SDK pulls in sse-starlette. Now sse-starlette has 107 million downloads.
+<p>Every installation of the SDK pulls in <a href="https://github.com/sysid/sse-starlette">sse-starlette</a>. Now sse-starlette has 107 million downloads.
 The weekly number doubled in about eight months. I had written a small library to watch solar panels.
 Somehow it ended up in AI agents.</p>
 <p>The project has 864 stars on GitHub. Most people who run it have never heard of it, which is how

@@ -14,7 +14,7 @@
       <link>https://sysid.github.io/107-million-downloads-a-week-what-i-learned-maintaining-sse-starlette/</link>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://sysid.github.io/107-million-downloads-a-week-what-i-learned-maintaining-sse-starlette/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&amp;ldquo;Server Side code is not complicated to implement.&amp;rdquo; (me, May 2020)&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;In the week leading up to December 27, 2026, a Python library I wrote for a throw-away dashboard&#xA;was downloaded 107 million times [1].&lt;/p&gt;&#xA;&lt;p&gt;In early 2020, a few fellow engineers and I wanted to watch solar power generation and EV charging&#xA;in our lab in real time. The data flowed in one direction, from the power meters to the browser.&#xA;WebSockets seemed like overkill.&lt;/p&gt;</description>
+      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&amp;ldquo;Server Side code is not complicated to implement.&amp;rdquo; (me, May 2020)&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;In the week leading up to December 27, 2026, a &lt;a href=&#34;https://github.com/sysid/sse-starlette&#34;&gt;Python&#xA;library&lt;/a&gt; I wrote for a throw-away dashboard&#xA;was downloaded 107 million times [1].&lt;/p&gt;&#xA;&lt;p&gt;In early 2020, a few fellow engineers and I wanted to watch solar power generation and EV charging&#xA;in our lab in real time. The data flowed in one direction, from the power meters to the browser.&#xA;WebSockets seemed like overkill.&lt;/p&gt;</description>
     </item>
     <item>
       <title>How Claude Code Saved My Weekend</title>
