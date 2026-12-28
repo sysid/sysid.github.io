@@ -43,7 +43,7 @@
 	<meta itemprop="description" content="What almost seven years of maintaining sse-starlette taught me about async Python.">
 	<meta itemprop="datePublished" content="2026-12-28T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-12-28T00:00:00+00:00">
-	<meta itemprop="wordCount" content="2288">
+	<meta itemprop="wordCount" content="2300">
 	<meta itemprop="image" content="https://sysid.github.io/images/share.png">
 	<meta itemprop="keywords" content="Python,Software Architecture,Open Source,Server Sent Events,Async">
 <meta name="referrer" content="no-referrer-when-downgrade" />
@@ -97,28 +97,36 @@
   <blockquote>
 <p>&ldquo;Server Side code is not complicated to implement.&rdquo; (me, May 2020)</p>
 </blockquote>
-<p>In the week leading up to December 27, 2026, a Python library I wrote for a throw-away dashboard was downloaded 107 million times [1].</p>
-<p>In early 2020, a few fellow engineers and I wanted to watch solar power generation and EV charging in our lab in real time. The data flowed in one direction, from the power meters to the browser. WebSockets seemed like overkill.</p>
+<p>In the week leading up to December 27, 2026, a Python library I wrote for a throw-away dashboard
+was downloaded 107 million times [1].</p>
+<p>In early 2020, a few fellow engineers and I wanted to watch solar power generation and EV charging
+in our lab in real time. The data flowed in one direction, from the power meters to the browser.
+WebSockets seemed like overkill.</p>
 <p>Server-Sent Events (SSE) were a good fit. Plain HTTP, plain text, and a connection that stays open.</p>
-<p>Starlette had no ready-made response type for SSE, so I wrote one. The first version of sse-starlette was 215 lines long. I committed and released it on the same day.</p>
-<p>In May, I wrote a blog post about it [2]. I even warned readers about a potential problem. Proxies sometimes close idle connections.</p>
-<p>I had warned the world about streams that end too early. Most of the difficult bugs in the years that followed involved streams that refused to end at all.</p>
+<p>Starlette had no ready-made response type for SSE, so I wrote one. The first version of
+sse-starlette was 215 lines long. I committed and released it on the same day.</p>
+<p>In May, I wrote a blog post about it [2]. I even warned readers about a potential problem. Proxies
+sometimes close idle connections.</p>
+<p>I had warned the world about streams that end too early. Most of the difficult bugs in the years
+that followed involved streams that refused to end at all.</p>
 <h2 id="the-lab">The lab</h2>
-<p>The first issue arrived after eight weeks [3]. A client disconnects, the generator keeps running, and
-the server hangs on shutdown. My answer: <em>the application is responsible for stopping its tasks.</em>
-That was formally right, but it meant that every generator had to keep asking whether its client was still
-there. In October the library learned to listen for the disconnect itself. Until then it had kept
-sending pings to clients that were gone.</p>
+<p>The first issue arrived after eight weeks [3]. A client disconnects, the generator keeps running,
+and the server hangs on shutdown. My answer: <em>the application is responsible for stopping its
+tasks.</em> That was formally right, but it meant that every generator had to keep asking whether its
+client was still there. In October the library learned to listen for the disconnect itself. Until
+then it had kept sending pings to clients that were gone.</p>
 <p>Then came shutdown [4]. Uvicorn waits for open connections before it completes its shutdown. The
-framework&rsquo;s shutdown hook runs after the connections are closed. An endless stream closes when somebody
-tells it to, and the place to tell it was the hook. Everybody waits politely for everybody else.</p>
+framework&rsquo;s shutdown hook runs after the connections are closed. An endless stream closes when
+somebody tells it to, and the place to tell it was the hook. Everybody waits politely for everybody
+else.</p>
 <p>My way out was to monkey-patch Uvicorn&rsquo;s signal handler and set a global flag, <code>should_exit</code>. It
-worked, but it started a long journey.</p>
+worked, but it just started the journey.</p>
 <h2 id="other-peoples-servers">Other people&rsquo;s servers</h2>
-<p>The keep-alive ping was the first thing to annoy strangers. My blog post recommended a comment line, which clients
-ignore. My code wrapped that comment in a data event, so it showed up between the real messages. A
-contributor turned it into an event of its own [5]. When a user asked how to get rid of it, I replied
-that it &ldquo;works as designed&rdquo; [6]. Since 2023 the ping is a comment, as my own blog post had said.</p>
+<p>The keep-alive ping was the first thing to annoy strangers. My blog post recommended a comment
+line, which clients ignore. My code wrapped that comment in a data event, so it showed up between
+the real messages. A contributor turned it into an event of its own [5]. When a user asked how to
+get rid of it, I replied that it <em>&ldquo;works as designed&rdquo;</em> [6]. Since 2023 the ping is a comment, as my
+own blog post had said.</p>
 <p>In December 2021 I moved the library to AnyIO task groups. Every connection now had four
 concurrent tasks: one sent the data, one sent the occasional ping, one waited for the client to
 disconnect, and one waited for the server to shut down. Whichever finished first cancelled the other
@@ -181,7 +189,7 @@ ever stopped.</li>
 8.4, although my own notes called the event loop the most &ldquo;correct&rdquo; option. In December 2026, a
 year later almost to the day, I moved the watcher to the event loop [18]. I should have listend to
 my own notes.</p>
-<p>The 2026 Christmas repair had left another bug behind, and this one took nine months to surface.
+<p>The 2025 Christmas repair had left another bug behind, and this one took nine months to surface.
 When a server shut down, the library noted it in a flag for the whole process and never cleared it.
 If the same process then started another server, the library still believed that it was shutting
 down and cut off every new stream before its first event [19]. The bug was first noticed
@@ -193,7 +201,7 @@ read a flag. An event only belongs to one loop.</p>
 <p>Not everybody wants a stream to stop on shutdown. In 2023 a user asked for time to finish, and I
 closed the pull request because I did not see the use case [20]. In July 2025 another one wanted
 running LLM answers to survive a rolling update. I declined again: <em>too risky for endless streams, and
-nobody else had asked</em> [21]. The third request, in January 2026, was merged in three days [22]. A month
+nobody else had asked</em> [21]. Ok, the third request, in January 2026, was merged in three days [22]. A month
 later came a wish for the middle way, a farewell event first and then the end [23]. How long to wait
 is now the application&rsquo;s decision.</p>
 <p>Getting generator cleanup right took four attempts:</p>
@@ -207,6 +215,7 @@ shield got a deadline.</li>
 after the race.</li>
 <li>Synchronous generators needed the same care, in a worker thread.</li>
 </ol>
+<p>Yes, async generators in combination with threading is really hard.</p>
 <p>The best puzzle was the disconnect callback. Generator cleanup releases what the stream itself
 holds. The callback is separate: it is application code that the library calls when the client has
 gone.</p>
@@ -281,8 +290,8 @@ Many of the best fixes came from the more than 40 outside contributors, who ran 
 than I ever could.</p>
 <p>Thank you!</p>
 <p>In May 2020 I wrote that server-side code is not complicated to implement. For starting a stream
-that is still true: it took 215 lines and a day. Learning how to end one has taken almost seven
-years so far.</p>
+that is still true: it took 215 lines and a day.</p>
+<p>Learning how to end a stream has taken almost seven years, so far.</p>
 <h2 id="references">References</h2>
 <p>[1] PyPI Stats, sse-starlette, retrieved Dec. 27, 2026. <a href="https://pypistats.org/packages/sse-starlette">https://pypistats.org/packages/sse-starlette</a></p>
 <p>[2] sysid, &ldquo;Server Sent Events,&rdquo; May 2020. <a href="https://sysid.github.io/server-sent-events/">https://sysid.github.io/server-sent-events/</a></p>
