@@ -43,7 +43,7 @@
 	<meta itemprop="description" content="What almost seven years of maintaining sse-starlette taught me about async Python.">
 	<meta itemprop="datePublished" content="2026-12-28T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-12-28T00:00:00+00:00">
-	<meta itemprop="wordCount" content="2300">
+	<meta itemprop="wordCount" content="2320">
 	<meta itemprop="image" content="https://sysid.github.io/images/share.png">
 	<meta itemprop="keywords" content="Python,Software Architecture,Open Source,Server Sent Events,Async">
 <meta name="referrer" content="no-referrer-when-downgrade" />
@@ -126,8 +126,8 @@ worked, but it just started the journey.</p>
 <p>The keep-alive ping was the first thing to annoy strangers. My blog post recommended a comment
 line, which clients ignore. My code wrapped that comment in a data event, so it showed up between
 the real messages. A contributor turned it into an event of its own [5]. When a user asked how to
-get rid of it, I replied that it <em>&ldquo;works as designed&rdquo;</em> [6]. Since 2023 the ping is a comment, as my
-own blog post had said.</p>
+get rid of it, I replied that it <em>&ldquo;works as designed&rdquo;</em> [6]. Since 2023 the ping is finally a comment, as my
+own blog post had initially promised.</p>
 <p>In December 2021 I moved the library to AnyIO task groups. Every connection now had four
 concurrent tasks: one sent the data, one sent the occasional ping, one waited for the client to
 disconnect, and one waited for the server to shut down. Whichever finished first cancelled the other
@@ -273,6 +273,8 @@ and neither waits for the other.</p>
 </table>
 </div>
 <h2 id="what-seven-years-taught-me-about-async-python">What seven years taught me about async Python</h2>
+<p>Writing correct code with asynchronous python and iterators in combination with threading is much
+harder then I expected!</p>
 <p>If I were writing those first 215 lines again, I would do a few things differently:</p>
 <ol>
 <li><strong>Design the end first.</strong> List every way a stream can end, then write the loop.</li>
